@@ -77,3 +77,17 @@ Popular titles are assigned by the Library of Congress, and can be added at any 
 
 The Library of Congress assigns official summaries to some bills, and official keywords to most bills. These values are written by a human in the Library of Congress, and are not usually present when information on the bill is first published. They can be added at any time.
 
+### Bill history
+
+{
+  "history": {
+    "awaiting_signature": false, 
+    "enacted": true, 
+    "enacted_at": "2010-03-23", 
+    "house_passage_result": "pass", 
+    "house_passage_result_at": "2010-03-21T22:48:00-05:00", 
+    "senate_passage_result": "pass", 
+    "senate_passage_result_at": "2009-12-24", 
+    "vetoed": false
+  }
+}
