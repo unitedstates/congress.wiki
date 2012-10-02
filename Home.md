@@ -7,9 +7,9 @@ Current and archival data is available for public download, using Github's file 
 
 Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
 
-[112th Congress - 2011-2012](https://github.com/downloads/unitedstates/congress/112.zip) (Current)
-[111th Congress - 2009-2010](https://github.com/downloads/unitedstates/congress/111.zip) (Previous)
-[110th Congress - 2007-2008](https://github.com/downloads/unitedstates/congress/110.zip)
+[112th Congress - 2011-2012](https://github.com/downloads/unitedstates/congress/112.zip) (Current)<br/>
+[111th Congress - 2009-2010](https://github.com/downloads/unitedstates/congress/111.zip) (Previous)<br/>
+[110th Congress - 2007-2008](https://github.com/downloads/unitedstates/congress/110.zip)<br/>
 [109th Congress - 2005-2006](https://github.com/downloads/unitedstates/congress/109.zip)
 
 ## Documentation
