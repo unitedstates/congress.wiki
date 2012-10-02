@@ -1,3 +1,4 @@
+<br/>
 This project is public code that gathers and produces bulk data about legislation in Congress, from 1973 to the present. Right now, data is collected from [THOMAS.gov](http://thomas.gov), an official source for legislative information, run by the Library of Congress.
 
 ## Download in bulk
@@ -11,7 +12,7 @@ Data for the current Congress is refreshed nightly. There is no need to download
 110th Congress - 2007-2008
 109th Congress - 2005-2006
 
-## Fields
+## Documentation
 
 Every bill has a JSON file, data.json, with fields related to a bill's ID, status, names, sponsorship, amendments, and history.
 
@@ -32,3 +33,47 @@ Bill IDs are of the form [bill_type][number]-[congress]. Bills are renumbered at
 Bill types can be: **hr**, **hres**, **hjres**, **hconres**, **s**, **sres**, **sjres**, **sconres**.
 
 All introduction dates are dates, not specific times.
+
+### Titles
+
+    {
+      "official_title": "An act entitled The Patient Protection and Affordable Care Act.", 
+      "popular_title": "Health care reform bill", 
+      "short_title": "Patient Protection and Affordable Care Act", 
+      "titles": [
+        {
+          "as": null, 
+          "title": "Health care reform bill", 
+          "type": "popular"
+        }, 
+        {
+          "as": "enacted", 
+          "title": "Patient Protection and Affordable Care Act", 
+          "type": "short"
+        }, 
+        {
+          "as": "amended by senate", 
+          "title": "An act entitled The Patient Protection and Affordable Care Act.", 
+          "type": "official"
+        }
+      ]
+    }
+
+Bills can have official titles (almost always), "short" titles (sometimes), and "popular" titles (rare). They can have many of these titles, given at various stages of a bill's life. The current official, short, and popular titles are kept in top-level official_title, short_title, and popular_title fields.
+
+Popular titles are assigned by the Library of Congress, and can be added at any time.
+
+### Summary and keywords
+
+    {
+      "subjects": [
+        "Abortion", 
+        "Administrative law and regulatory procedures", 
+        "Adoption and foster care"
+      ], 
+
+      "summary": "Patient Protection and Affordable Care Act - Title I: Quality, Affordable Health Care for All Americans..."
+    }
+
+The Library of Congress assigns official summaries to some bills, and official keywords to most bills. These values are written by a human in the Library of Congress, and are not usually present when information on the bill is first published. They can be added at any time.
+
