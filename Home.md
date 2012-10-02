@@ -79,19 +79,19 @@ The Library of Congress assigns official summaries to some bills, and official k
 
 ### Bill history
 
-{
-  "history": {
-    "house_passage_result": "pass", 
-    "house_passage_result_at": "2010-03-21T22:48:00-05:00", 
-    "senate_passage_result": "pass", 
-    "senate_passage_result_at": "2009-12-24", 
-    "vetoed": false,
-    "awaiting_signature": false, 
-    "enacted": true, 
-    "enacted_at": "2010-03-23"
-  }
-}
+    {
+      "history": {
+        "house_passage_result": "pass", 
+        "house_passage_result_at": "2010-03-21T22:48:00-05:00", 
+        "senate_passage_result": "pass", 
+        "senate_passage_result_at": "2009-12-24", 
+        "vetoed": false,
+        "awaiting_signature": false, 
+        "enacted": true, 
+        "enacted_at": "2010-03-23"
+      }
+    }
 
 The ``history`` section contains a number of useful flags and timestamps for documenting the life cycle of a bill. Timestamps can be either dates or times - as of now, the House provides time information and the Senate does not.
 
-Not appearing above: ``house_override_result``, ``house_override_result_at``, ``senate_override_result``, ``senate_override_result_at`` document results and times for attempts to override a veto. ``vetoed_at`` and ``awaiting_signature_since`` provide timestamps if their corresponding flag fields are set to ``true``.
+Not appearing above: **house_override_result**, **house_override_result_at**, **senate_override_result**, **senate_override_result_at** document results and times for attempts to override a veto. **vetoed_at** and **awaiting_signature_since** provide timestamps if their corresponding flag fields are set to ``true``.
