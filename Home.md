@@ -95,3 +95,129 @@ The Library of Congress assigns official summaries to some bills, and official k
 The ``history`` section contains a number of useful flags and timestamps for documenting the life cycle of a bill. Timestamps can be either dates or times - as of now, the House provides time information and the Senate does not.
 
 Not appearing above: **house_override_result**, **house_override_result_at**, **senate_override_result**, **senate_override_result_at** document results and times for attempts to override a veto. **vetoed_at** and **awaiting_signature_since** provide timestamps if their corresponding flag fields are set to ``true``.
+
+### Sponsorships
+
+    {
+      "sponsor": {
+        "district": "15", 
+        "name": "Rangel, Charles B.", 
+        "state": "NY", 
+        "thomas_id": "944", 
+        "title": "Rep"
+      },
+      "cosponsors": [
+        {
+          "district": "31", 
+          "name": "Becerra, Xavier", 
+          "sponsored_at": "2009-09-17", 
+          "state": "CA", 
+          "thomas_id": "70", 
+          "title": "Rep", 
+          "withdrawn_at": null
+        }, 
+        {
+          "district": "1", 
+          "name": "Berkley, Shelley", 
+          "sponsored_at": "2009-09-17", 
+          "state": "NV", 
+          "thomas_id": "1576", 
+          "title": "Rep", 
+          "withdrawn_at": null
+        }
+      ]
+    }
+
+Information on the ``sponsor`` (almost always present) and ``cosponsors`` (sometimes present) includes basic information on their name, state, district, title, and when they sponsored a bill. Sometimes, cosponsors withdraw cosponsorship.
+
+The most useful field here is the ``thomas_id``. This can be used in conjunction with the dataset at [congress-legislators](https://github.com/unitedstates/congress-legislators) to find much more information about the legislator - including their IDs in other useful systems.
+
+### Amendments
+
+    {
+      "amendments": [
+        {
+          "amendment_id": "s2786-111", 
+          "chamber": "s", 
+          "number": "2786"
+        }, 
+        {
+          "amendment_id": "s2787-111", 
+          "chamber": "s", 
+          "number": "2787"
+        }
+      ]
+    }
+
+Any amendments introduced in relation to this bill. Amendment IDs are of the form [chamber][number]-[congress].
+
+More detailed amendment information is not yet part of this project, but we plan to include it soon.
+
+### Official activity
+
+    {
+      "actions": [
+        {
+          "acted_at": "2009-12-23", 
+          "references": [
+            {
+              "reference": "CR S13796-13866", 
+              "type": "consideration"
+            }
+          ], 
+          "text": "Considered by Senate.", 
+          "type": "action"
+        }, 
+        {
+          "acted_at": "2009-12-24", 
+          "how": "roll", 
+          "references": [
+            {
+              "reference": "CR S13890-142124", 
+              "type": "text"
+            }
+          ], 
+          "result": "pass", 
+          "roll": "396", 
+          "state": "PASS_BACK:SENATE", 
+          "text": "Passed Senate with an amendment and an amendment to the Title by Yea-Nay Vote. 60 - 39. Record Vote Number: 396.", 
+          "type": "vote", 
+          "vote_type": "vote2", 
+          "where": "s"
+        }, 
+        {
+          "acted_at": "2010-03-21T22:48:00-05:00", 
+          "how": "roll", 
+          "references": [
+            {
+              "reference": "CR H1920-2152", 
+              "type": "text as House agreed to Senate amendments"
+            }
+          ], 
+          "result": "pass", 
+          "roll": "165", 
+          "state": "PASSED:BILL", 
+          "text": "On motion that the House agree to the Senate amendments Agreed to by recorded vote: 219 - 212 (Roll no. 165).", 
+          "type": "vote", 
+          "vote_type": "pingpong", 
+          "where": "h"
+        }, 
+        {
+          "acted_at": "2010-03-23", 
+          "references": [], 
+          "text": "Signed by President.", 
+          "type": "signed"
+        }, 
+        {
+          "acted_at": "2010-03-23", 
+          "references": [], 
+          "state": "ENACTED:SIGNED", 
+          "text": "Became Public Law No: 111-148.", 
+          "type": "enacted"
+        }
+      ]
+    }
+
+Many actions can occur to a bill over its life, and there will always be at least one (its referral to a committee). Every action has its text, a date or timestamp, and a list of any references to the Congressional Record where this action can be found.
+
+Where possible, metadata is parsed out of the text of an action to infer more information about it. Some actions will have a more specific ``type``, and any action that effects a change in the bill's state will have a ``state`` field. There are other specific fields for vote actions, such as the mechanism of the vote, and its number (if its mechanism was a roll call).
