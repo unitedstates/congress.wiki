@@ -1,14 +1,21 @@
-
+This project is public code that gathers and produces bulk data about legislation in Congress, from 1973 to the present. Right now, data is collected from [THOMAS.gov](http://thomas.gov), an official source for legislative information, run by the Library of Congress.
 
 ## Download in bulk
 
-tbw
+Current and archival data is available for public download, using Github's file hosting. You can download ZIP files containing a JSON file for every bill in each Congress since 1973.
+
+Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
+
+112th Congress - 2011-2012 (Current)
+111th Congress - 2009-2010 (Previous)
+110th Congress - 2007-2008
+109th Congress - 2005-2006
 
 ## Fields
 
-Every bill has a JSON file, data.json, with fields related to a bill's name, ID, status, sponsorship, amendments, and history.
+Every bill has a JSON file, data.json, with fields related to a bill's ID, status, names, sponsorship, amendments, and history.
 
-These examples use data excerpts for H.R. 3590 from the 111th Congress - the Patient Protection and Affordable Care Act, also known as Obamacare.
+These examples use data excerpts from [H.R. 3590](http://www.govtrack.us/congress/bills/111/hr3590) from the 111th Congress - the Patient Protection and Affordable Care Act, also known as Obamacare.
 
 ### Basic information
 
