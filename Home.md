@@ -1,5 +1,5 @@
 <br/>
-This project is public code that gathers and produces bulk data about legislation in Congress, from 1973 to the present. Right now, data is collected from [THOMAS.gov](http://thomas.gov), an official source for legislative information, run by the Library of Congress.
+This project gathers and produces public domain data about legislation in Congress. Right now, data is collected from [THOMAS.gov](http://thomas.gov), an official source for legislative information, run by the Library of Congress, and covers 1973 to the present.
 
 ## Download in bulk
 
@@ -7,10 +7,10 @@ Current and archival data is available for public download, using Github's file 
 
 Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
 
-112th Congress - 2011-2012 (Current)
-111th Congress - 2009-2010 (Previous)
-110th Congress - 2007-2008
-109th Congress - 2005-2006
+[112th Congress - 2011-2012](https://github.com/downloads/unitedstates/congress/112.zip) (Current)
+[111th Congress - 2009-2010](https://github.com/downloads/unitedstates/congress/111.zip) (Previous)
+[110th Congress - 2007-2008](https://github.com/downloads/unitedstates/congress/110.zip)
+[109th Congress - 2005-2006](https://github.com/downloads/unitedstates/congress/109.zip)
 
 ## Documentation
 
