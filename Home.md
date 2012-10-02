@@ -59,7 +59,7 @@ All introduction dates are dates, not specific times.
       ]
     }
 
-Bills can have official titles (almost always), "short" titles (sometimes), and "popular" titles (rare). They can have many of these titles, given at various stages of a bill's life. The current official, short, and popular titles are kept in top-level official_title, short_title, and popular_title fields.
+Bills can have "official" descriptive titles (almost always), "short" catchy titles (sometimes), and "popular" nickname titles (rare). They can have many of these titles, given at various stages of a bill's life. The current official, short, and popular titles are kept in top-level ``official_title``, ``short_title``, and ``popular_title`` fields.
 
 Popular titles are assigned by the Library of Congress, and can be added at any time.
 
@@ -94,7 +94,9 @@ The Library of Congress assigns official summaries to some bills, and official k
 
 The ``history`` section contains a number of useful flags and timestamps for documenting the life cycle of a bill. Timestamps can be either dates or times - as of now, the House provides time information and the Senate does not.
 
-Not appearing above: **house_override_result**, **house_override_result_at**, **senate_override_result**, **senate_override_result_at** document results and times for attempts to override a veto. **vetoed_at** and **awaiting_signature_since** provide timestamps if their corresponding flag fields are set to ``true``.
+Not appearing above: ``house_override_result``, ``house_override_result_at``, ``senate_override_result``, ``senate_override_result_at`` document results and times for attempts to override a veto. 
+
+``vetoed_at`` and ``awaiting_signature_since`` will be present as dates or timestamps if their corresponding flag fields are set to ``true``.
 
 ### Sponsorships
 
