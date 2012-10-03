@@ -141,18 +141,22 @@ The most useful field here is the ``thomas_id``. This can be used in conjunction
       "amendments": [
         {
           "amendment_id": "s2786-111", 
+          "amendment_type": "s",
           "chamber": "s", 
           "number": "2786"
         }, 
         {
           "amendment_id": "s2787-111", 
+          "amendment_type": "s",
           "chamber": "s", 
           "number": "2787"
         }
       ]
     }
 
-Any amendments introduced in relation to this bill. Amendment IDs are of the form [chamber][number]-[congress].
+Any amendments introduced in relation to this bill. Amendment IDs are of the form [amendment_type][number]-[congress].
+
+Almost all the time, the ``amendment_type`` is the ``chamber``. In the 97th and 98th Congresses, there appear some "Senate Unprinted Amendments". For these amendments, the ``amendment_type`` is "su".
 
 More detailed amendment information is not yet part of this project, but we plan to include it soon.
 
