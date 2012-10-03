@@ -3,7 +3,7 @@ This project gathers and produces public domain data about legislation in Congre
 
 ## Download in bulk
 
-Current and archival data is available for public download, using Github's file hosting. You can download ZIP files containing a JSON file for every bill in each Congress since 1973.
+Current and archival data is available for public download, hosted here on Github. You can download ZIP files containing a JSON file for every bill in each Congress since 1973.
 
 Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
 
