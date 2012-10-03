@@ -156,6 +156,23 @@ Any amendments introduced in relation to this bill. Amendment IDs are of the for
 
 More detailed amendment information is not yet part of this project, but we plan to include it soon.
 
+### Related bills
+
+    {
+      "related_bills": [
+        {
+          "bill_id": "hconres254-111", 
+          "reason": "related"
+        },
+        {
+          "bill_id": "hr4872-111", 
+          "reason": "related"
+        }
+      ]
+    }
+
+The IDs and relationships of related bills. It's not highly useful - values for ``reason`` include: **related**, **unknown**, and **identical**.
+
 ### Official activity
 
     {
