@@ -7,26 +7,82 @@ Current and archival data is available for public download, hosted here on Githu
 
 Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
 
-[112th Congress - 2011-2012](https://github.com/downloads/unitedstates/congress/112.zip) (Current)<br/>
-[111th Congress - 2009-2010](https://github.com/downloads/unitedstates/congress/111.zip) (Previous)<br/>
-[110th Congress - 2007-2008](https://github.com/downloads/unitedstates/congress/110.zip)<br/>
-[109th Congress - 2005-2006](https://github.com/downloads/unitedstates/congress/109.zip)<br/>
-[108th Congress - 2003-2004](https://github.com/downloads/unitedstates/congress/108.zip)<br/>
-[107th Congress - 2001-2002](https://github.com/downloads/unitedstates/congress/107.zip)<br/>
-[106th Congress - 1999-2000](https://github.com/downloads/unitedstates/congress/106.zip)<br/>
-[105th Congress - 1997-1998](https://github.com/downloads/unitedstates/congress/105.zip)<br/>
-[104th Congress - 1995-1996](https://github.com/downloads/unitedstates/congress/104.zip)<br/>
-[103rd Congress - 1993-1994](https://github.com/downloads/unitedstates/congress/103.zip)<br/>
-[102nd Congress - 1991-1992](https://github.com/downloads/unitedstates/congress/102.zip)<br/>
-[101st Congress - 1989-1990](https://github.com/downloads/unitedstates/congress/101.zip)<br/>
-[100th Congress - 1987-1988](https://github.com/downloads/unitedstates/congress/100.zip)<br/>
-[99th Congress - 1985-1986](https://github.com/downloads/unitedstates/congress/99.zip)<br/>
-[98th Congress - 1983-1984](https://github.com/downloads/unitedstates/congress/98.zip)<br/>
-[97th Congress - 1981-1982](https://github.com/downloads/unitedstates/congress/97.zip)<br/>
-[96th Congress - 1979-1980](https://github.com/downloads/unitedstates/congress/96.zip)<br/>
-[95th Congress - 1977-1978](https://github.com/downloads/unitedstates/congress/95.zip)<br/>
-[94th Congress - 1975-1976](https://github.com/downloads/unitedstates/congress/94.zip)<br/>
-[93rd Congress - 1973-1974](https://github.com/downloads/unitedstates/congress/93.zip)
+<table>
+<tr>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/112.zip">112th Congress - 2011-2012</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/107.zip">107th Congress - 2001-2002</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/102.zip">102nd Congress - 1991-1992</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/97.zip">97th Congress - 1981-1982</a>
+  </td>
+</tr>
+
+<tr>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/111.zip">111th Congress - 2009-2010</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/106.zip">106th Congress - 1999-2000</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/101.zip">101st Congress - 1989-1990</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/96.zip">96th Congress - 1979-1980</a>
+  </td>
+</tr>
+
+<tr>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/110.zip">110th Congress - 2007-2008</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/105.zip">105th Congress - 1997-1998</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/100.zip">100th Congress - 1987-1988</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/95.zip">95th Congress - 1977-1978</a>
+  </td>
+</tr>
+
+<tr>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/109.zip">109th Congress - 2005-2006</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/104.zip">104th Congress - 1995-1996</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/99.zip">99th Congress - 1985-1986</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/94.zip">94th Congress - 1975-1976</a>
+  </td>
+</tr>
+
+<tr>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/108.zip">108th Congress - 2003-2004</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/103.zip">103rd Congress - 1993-1994</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/98.zip">98th Congress - 1983-1984</a>
+  </td>
+  <td>
+    <a href="https://github.com/downloads/unitedstates/congress/93.zip">93rd Congress - 1973-1974</a>
+  </td>
+</tr>
+</table>
 
 ## Documentation
 
