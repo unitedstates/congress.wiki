@@ -92,13 +92,15 @@ These examples use data excerpts from [H.R. 3590](http://www.govtrack.us/congres
 
 ### Basic information
 
-    {
-      "bill_id": "hr3590-111", 
-      "bill_type": "hr", 
-      "number": "3590", 
-      "congress": "111", 
-      "introduced_at": "2009-09-17"
-    }
+```javascript
+{
+  "bill_id": "hr3590-111", 
+  "bill_type": "hr", 
+  "number": "3590", 
+  "congress": "111", 
+  "introduced_at": "2009-09-17"
+}
+```
 
 Bill IDs are of the form [bill_type][number]-[congress]. Bills are renumbered at the beginning of each elected Congress. A "Congress" is a two year period in which there are no nationwide elections to elect new members. The 111th Congress was from January 2009 to December 2010. In modern times, sessions of Congress begin in January and end in December, but this hasn't always been the case, and doesn't need to be.
 
@@ -108,28 +110,30 @@ All introduction dates are dates, not specific times.
 
 ### Titles
 
+```javascript
+{
+  "official_title": "An act entitled The Patient Protection and Affordable Care Act.", 
+  "popular_title": "Health care reform bill", 
+  "short_title": "Patient Protection and Affordable Care Act", 
+  "titles": [
     {
-      "official_title": "An act entitled The Patient Protection and Affordable Care Act.", 
-      "popular_title": "Health care reform bill", 
-      "short_title": "Patient Protection and Affordable Care Act", 
-      "titles": [
-        {
-          "as": null, 
-          "title": "Health care reform bill", 
-          "type": "popular"
-        }, 
-        {
-          "as": "enacted", 
-          "title": "Patient Protection and Affordable Care Act", 
-          "type": "short"
-        }, 
-        {
-          "as": "amended by senate", 
-          "title": "An act entitled The Patient Protection and Affordable Care Act.", 
-          "type": "official"
-        }
-      ]
+      "as": null, 
+      "title": "Health care reform bill", 
+      "type": "popular"
+    }, 
+    {
+      "as": "enacted", 
+      "title": "Patient Protection and Affordable Care Act", 
+      "type": "short"
+    }, 
+    {
+      "as": "amended by senate", 
+      "title": "An act entitled The Patient Protection and Affordable Care Act.", 
+      "type": "official"
     }
+  ]
+}
+```
 
 Bills can have "official" descriptive titles (almost always), "short" catchy titles (sometimes), and "popular" nickname titles (rare). They can have many of these titles, given at various stages of a bill's life. The current official, short, and popular titles are kept in top-level ``official_title``, ``short_title``, and ``popular_title`` fields.
 
@@ -137,32 +141,36 @@ Popular titles are assigned by the Library of Congress, and can be added at any 
 
 ### Summary and keywords
 
-    {
-      "subjects": [
-        "Abortion", 
-        "Administrative law and regulatory procedures", 
-        "Adoption and foster care"
-      ], 
+```javascript
+{
+  "subjects": [
+    "Abortion", 
+    "Administrative law and regulatory procedures", 
+    "Adoption and foster care"
+  ], 
 
-      "summary": "Patient Protection and Affordable Care Act - Title I: Quality, Affordable Health Care for All Americans..."
-    }
+  "summary": "Patient Protection and Affordable Care Act - Title I: Quality, Affordable Health Care for All Americans..."
+}
+```
 
 The Library of Congress assigns official summaries to some bills, and official keywords to most bills. These values are written by a human in the Library of Congress, and are not usually present when information on the bill is first published. They can be added at any time.
 
 ### Bill history
 
-    {
-      "history": {
-        "house_passage_result": "pass", 
-        "house_passage_result_at": "2010-03-21T22:48:00-05:00", 
-        "senate_passage_result": "pass", 
-        "senate_passage_result_at": "2009-12-24", 
-        "vetoed": false,
-        "awaiting_signature": false, 
-        "enacted": true, 
-        "enacted_at": "2010-03-23"
-      }
-    }
+```javascript
+{
+  "history": {
+    "house_passage_result": "pass", 
+    "house_passage_result_at": "2010-03-21T22:48:00-05:00", 
+    "senate_passage_result": "pass", 
+    "senate_passage_result_at": "2009-12-24", 
+    "vetoed": false,
+    "awaiting_signature": false, 
+    "enacted": true, 
+    "enacted_at": "2010-03-23"
+  }
+}
+```
 
 The ``history`` section contains a number of useful flags and timestamps for documenting the life cycle of a bill. Timestamps can be either dates or times - as of now, the House provides time information and the Senate does not.
 
@@ -172,35 +180,37 @@ Not appearing above: ``house_override_result``, ``house_override_result_at``, ``
 
 ### Sponsorships
 
+```javascript
+{
+  "sponsor": {
+    "district": "15", 
+    "name": "Rangel, Charles B.", 
+    "state": "NY", 
+    "thomas_id": "944", 
+    "title": "Rep"
+  },
+  "cosponsors": [
     {
-      "sponsor": {
-        "district": "15", 
-        "name": "Rangel, Charles B.", 
-        "state": "NY", 
-        "thomas_id": "944", 
-        "title": "Rep"
-      },
-      "cosponsors": [
-        {
-          "district": "31", 
-          "name": "Becerra, Xavier", 
-          "sponsored_at": "2009-09-17", 
-          "state": "CA", 
-          "thomas_id": "70", 
-          "title": "Rep", 
-          "withdrawn_at": null
-        }, 
-        {
-          "district": "1", 
-          "name": "Berkley, Shelley", 
-          "sponsored_at": "2009-09-17", 
-          "state": "NV", 
-          "thomas_id": "1576", 
-          "title": "Rep", 
-          "withdrawn_at": null
-        }
-      ]
+      "district": "31", 
+      "name": "Becerra, Xavier", 
+      "sponsored_at": "2009-09-17", 
+      "state": "CA", 
+      "thomas_id": "70", 
+      "title": "Rep", 
+      "withdrawn_at": null
+    }, 
+    {
+      "district": "1", 
+      "name": "Berkley, Shelley", 
+      "sponsored_at": "2009-09-17", 
+      "state": "NV", 
+      "thomas_id": "1576", 
+      "title": "Rep", 
+      "withdrawn_at": null
     }
+  ]
+}
+```
 
 Information on the ``sponsor`` (almost always present) and ``cosponsors`` (sometimes present) includes basic information on their name, state, district, title, and when they sponsored a bill. Sometimes, cosponsors withdraw cosponsorship.
 
@@ -208,22 +218,24 @@ The most useful field here is the ``thomas_id``. This can be used in conjunction
 
 ### Amendments
 
+```javascript
+{
+  "amendments": [
     {
-      "amendments": [
-        {
-          "amendment_id": "s2786-111", 
-          "amendment_type": "s",
-          "chamber": "s", 
-          "number": "2786"
-        }, 
-        {
-          "amendment_id": "s2787-111", 
-          "amendment_type": "s",
-          "chamber": "s", 
-          "number": "2787"
-        }
-      ]
+      "amendment_id": "s2786-111", 
+      "amendment_type": "s",
+      "chamber": "s", 
+      "number": "2786"
+    }, 
+    {
+      "amendment_id": "s2787-111", 
+      "amendment_type": "s",
+      "chamber": "s", 
+      "number": "2787"
     }
+  ]
+}
+```
 
 Any amendments introduced in relation to this bill. Amendment IDs are of the form [amendment_type][number]-[congress].
 
@@ -233,85 +245,89 @@ More detailed amendment information is not yet part of this project, but we plan
 
 ### Related bills
 
+```javascript
+{
+  "related_bills": [
     {
-      "related_bills": [
-        {
-          "bill_id": "hconres254-111", 
-          "reason": "related"
-        },
-        {
-          "bill_id": "hr4872-111", 
-          "reason": "related"
-        }
-      ]
+      "bill_id": "hconres254-111", 
+      "reason": "related"
+    },
+    {
+      "bill_id": "hr4872-111", 
+      "reason": "related"
     }
+  ]
+}
+```
 
 The IDs and relationships of related bills. It's not highly useful - values for ``reason`` include: **related**, **unknown**, and **identical**.
 
 ### Official activity
 
+```javascript
+{
+  "actions": [
     {
-      "actions": [
+      "acted_at": "2009-12-23", 
+      "references": [
         {
-          "acted_at": "2009-12-23", 
-          "references": [
-            {
-              "reference": "CR S13796-13866", 
-              "type": "consideration"
-            }
-          ], 
-          "text": "Considered by Senate.", 
-          "type": "action"
-        }, 
-        {
-          "acted_at": "2009-12-24", 
-          "how": "roll", 
-          "references": [
-            {
-              "reference": "CR S13890-142124", 
-              "type": "text"
-            }
-          ], 
-          "result": "pass", 
-          "roll": "396", 
-          "state": "PASS_BACK:SENATE", 
-          "text": "Passed Senate with an amendment and an amendment to the Title by Yea-Nay Vote. 60 - 39. Record Vote Number: 396.", 
-          "type": "vote", 
-          "vote_type": "vote2", 
-          "where": "s"
-        }, 
-        {
-          "acted_at": "2010-03-21T22:48:00-05:00", 
-          "how": "roll", 
-          "references": [
-            {
-              "reference": "CR H1920-2152", 
-              "type": "text as House agreed to Senate amendments"
-            }
-          ], 
-          "result": "pass", 
-          "roll": "165", 
-          "state": "PASSED:BILL", 
-          "text": "On motion that the House agree to the Senate amendments Agreed to by recorded vote: 219 - 212 (Roll no. 165).", 
-          "type": "vote", 
-          "vote_type": "pingpong", 
-          "where": "h"
-        }, 
-        {
-          "acted_at": "2010-03-23", 
-          "references": [], 
-          "text": "Signed by President.", 
-          "type": "signed"
-        }, 
-        {
-          "acted_at": "2010-03-23", 
-          "references": [], 
-          "state": "ENACTED:SIGNED", 
-          "text": "Became Public Law No: 111-148.", 
-          "type": "enacted"
+          "reference": "CR S13796-13866", 
+          "type": "consideration"
         }
-      ]
+      ], 
+      "text": "Considered by Senate.", 
+      "type": "action"
+    }, 
+    {
+      "acted_at": "2009-12-24", 
+      "how": "roll", 
+      "references": [
+        {
+          "reference": "CR S13890-142124", 
+          "type": "text"
+        }
+      ], 
+      "result": "pass", 
+      "roll": "396", 
+      "state": "PASS_BACK:SENATE", 
+      "text": "Passed Senate with an amendment and an amendment to the Title by Yea-Nay Vote. 60 - 39. Record Vote Number: 396.", 
+      "type": "vote", 
+      "vote_type": "vote2", 
+      "where": "s"
+    }, 
+    {
+      "acted_at": "2010-03-21T22:48:00-05:00", 
+      "how": "roll", 
+      "references": [
+        {
+          "reference": "CR H1920-2152", 
+          "type": "text as House agreed to Senate amendments"
+        }
+      ], 
+      "result": "pass", 
+      "roll": "165", 
+      "state": "PASSED:BILL", 
+      "text": "On motion that the House agree to the Senate amendments Agreed to by recorded vote: 219 - 212 (Roll no. 165).", 
+      "type": "vote", 
+      "vote_type": "pingpong", 
+      "where": "h"
+    }, 
+    {
+      "acted_at": "2010-03-23", 
+      "references": [], 
+      "text": "Signed by President.", 
+      "type": "signed"
+    }, 
+    {
+      "acted_at": "2010-03-23", 
+      "references": [], 
+      "state": "ENACTED:SIGNED", 
+      "text": "Became Public Law No: 111-148.", 
+      "type": "enacted"
     }
+  ]
+}
+```
 
 Many actions can occur to a bill over its life, and there will always be at least one (its referral to a committee). Every action has its text, a date or timestamp, and a list of any references to the Congressional Record where this action can be found.
 
