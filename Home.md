@@ -92,7 +92,7 @@ These examples use data excerpts from [H.R. 3590](http://www.govtrack.us/congres
 
 ### Basic information
 
-```javascript
+```json
 {
   "bill_id": "hr3590-111", 
   "bill_type": "hr", 
@@ -110,7 +110,7 @@ All introduction dates are dates, not specific times.
 
 ### Titles
 
-```javascript
+```json
 {
   "official_title": "An act entitled The Patient Protection and Affordable Care Act.", 
   "popular_title": "Health care reform bill", 
@@ -141,7 +141,7 @@ Popular titles are assigned by the Library of Congress, and can be added at any 
 
 ### Summary and keywords
 
-```javascript
+```json
 {
   "subjects": [
     "Abortion", 
@@ -157,7 +157,7 @@ The Library of Congress assigns official summaries to some bills, and official k
 
 ### Bill history
 
-```javascript
+```json
 {
   "history": {
     "house_passage_result": "pass", 
@@ -180,7 +180,7 @@ Not appearing above: ``house_override_result``, ``house_override_result_at``, ``
 
 ### Sponsorships
 
-```javascript
+```json
 {
   "sponsor": {
     "district": "15", 
@@ -218,7 +218,7 @@ The most useful field here is the ``thomas_id``. This can be used in conjunction
 
 ### Amendments
 
-```javascript
+```json
 {
   "amendments": [
     {
@@ -245,7 +245,7 @@ More detailed amendment information is not yet part of this project, but we plan
 
 ### Related bills
 
-```javascript
+```json
 {
   "related_bills": [
     {
@@ -264,7 +264,7 @@ The IDs and relationships of related bills. It's not highly useful - values for 
 
 ### Official activity
 
-```javascript
+```json
 {
   "actions": [
     {
