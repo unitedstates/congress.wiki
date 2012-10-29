@@ -231,7 +231,7 @@ The most useful field here is the ``thomas_id``. This can be used in conjunction
 }
 ```
 
-Bills, upon introduction, are typically referred to one or more committees. The `committees` field will list which committees have what relation to the bill, by the name they are referenced on THOMAS.gov. 
+Bills, upon introduction, are typically referred to one or more committees. The `committees` object will list which committees have what relation to the bill, by the name they are referenced on THOMAS.gov. If the committee is a subcommittee, the name of the subcommittee will appear in a `subcommittee` field, with its parent committee named in the `committee` field.
 
 To denormalize committee names into common unique identifiers, use GovTrack's historical [committees.xml](http://www.govtrack.us/data/us/committees.xml). Committee names can change over time.
 
