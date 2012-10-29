@@ -216,6 +216,25 @@ Information on the ``sponsor`` (almost always present) and ``cosponsors`` (somet
 
 The most useful field here is the ``thomas_id``. This can be used in conjunction with the dataset at [congress-legislators](https://github.com/unitedstates/congress-legislators) to find much more information about the legislator - including their IDs in other useful systems.
 
+### Committees
+
+```json
+{
+  "committees": [
+    {
+      "activity": [
+        "referral"
+      ], 
+      "committee": "House Ways and Means"
+    }
+  ]
+}
+```
+
+Bills, upon introduction, are typically referred to one or more committees. The `committees` field will list which committees have what relation to the bill, by the name they are referenced on THOMAS.gov. 
+
+To denormalize committee names into common unique identifiers, use GovTrack's historical [committees.xml](http://www.govtrack.us/data/us/committees.xml). Committee names can change over time.
+
 ### Amendments
 
 ```json
@@ -336,10 +355,12 @@ Where possible, metadata is parsed out of the text of an action to infer more in
 ### Becoming Law
 
 ```json
-"enacted_as": {
-  "congress": "111", 
-  "law_type": "public", 
-  "number": "148"
+{
+  "enacted_as": {
+    "congress": "111", 
+    "law_type": "public", 
+    "number": "148"
+  }
 }
 ```
 
