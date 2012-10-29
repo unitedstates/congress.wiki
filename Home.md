@@ -258,7 +258,7 @@ To denormalize committee names into common unique identifiers, use GovTrack's hi
 
 Any amendments introduced in relation to this bill. Amendment IDs are of the form [amendment_type][number]-[congress].
 
-Almost all the time, the ``amendment_type`` is the ``chamber``. In the 97th and 98th Congresses, there appear some "Senate Unprinted Amendments". For these amendments, the ``amendment_type`` is "su".
+Almost all the time, the ``amendment_type`` is the ``chamber`` ("h" or "s"). In the 97th and 98th Congresses, there appear some "Senate Unprinted Amendments". For these amendments, the ``amendment_type`` is "su".
 
 More detailed amendment information is not yet part of this project, but we plan to include it soon.
 
