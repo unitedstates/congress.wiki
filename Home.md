@@ -332,3 +332,17 @@ The IDs and relationships of related bills. It's not highly useful - values for 
 Many actions can occur to a bill over its life, and there will always be at least one (its referral to a committee). Every action has its text, a date or timestamp, and a list of any references to the Congressional Record where this action can be found.
 
 Where possible, metadata is parsed out of the text of an action to infer more information about it. Some actions will have a more specific ``type``, and any action that effects a change in the bill's state will have a ``state`` field. There are other specific fields for vote actions, such as the mechanism of the vote, and its number (if its mechanism was a roll call).
+
+### Becoming Law
+
+```json
+"enacted_as": {
+  "congress": "111", 
+  "law_type": "public", 
+  "number": "148"
+}
+```
+
+If a bill has been enacted as law, the `enacted_as` field will be present, with the public or private law number the bill turned into. They are typically cited in the form of "Public Law 111-148" or "Private Law 111-1".
+
+`law_type` can be either "public" or "private". Most laws are public. Private laws mean laws affecting a particular person or group. For example, sometimes individuals are granted citizenship directly through private laws, such as with [S. 4010 in the 111th Congress](http://beta.congress.gov/bill/111th-congress/senate-bill/4010).
