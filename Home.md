@@ -172,7 +172,7 @@ The Library of Congress assigns official summaries to some bills, and official k
 }
 ```
 
-The ``history`` section contains a number of useful flags and timestamps for documenting the life cycle of a bill. Timestamps can be either dates or times - as of now, the House provides time information and the Senate does not.
+The ``history`` section contains a number of useful flags and timestamps for documenting the life cycle of a bill. Timestamps can be either dates or times.
 
 Not appearing above: ``house_override_result``, ``house_override_result_at``, ``senate_override_result``, ``senate_override_result_at`` document results and times for attempts to override a veto. 
 
