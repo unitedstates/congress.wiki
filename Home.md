@@ -7,6 +7,8 @@ Current and archival data is available for public download, hosted here on Githu
 
 Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
 
+[113th Congress](http://unitedstates.sunlightfoundation.com/congress/data/113.zip) - updated nightly
+
 <table>
 <tr>
   <td>
