@@ -151,7 +151,11 @@ Popular titles are assigned by the Library of Congress, and can be added at any 
     "Adoption and foster care"
   ], 
 
-  "summary": "Patient Protection and Affordable Care Act - Title I: Quality, Affordable Health Care for All Americans..."
+  "summary": {
+    "as": "Public Law", 
+    "date": "2010-03-23", 
+    "text": "Patient Protection and Affordable Care Act - Title I: Quality, Affordable Health Care for All Americans..."
+  }
 }
 ```
 
@@ -164,6 +168,8 @@ The Library of Congress assigns official summaries to some bills, and official k
   "history": {
     "house_passage_result": "pass", 
     "house_passage_result_at": "2010-03-21T22:48:00-05:00", 
+    "senate_cloture_result": "pass", 
+    "senate_cloture_result_at": "2009-12-23", 
     "senate_passage_result": "pass", 
     "senate_passage_result_at": "2009-12-24", 
     "vetoed": false,
@@ -281,7 +287,9 @@ More detailed amendment information is not yet part of this project, but we plan
 }
 ```
 
-The IDs and relationships of related bills. It's not highly useful - values for ``reason`` include: **related**, **unknown**, and **identical**.
+The IDs and relationships of related bills. It's not highly useful - values for `reason` include: **related**, **unknown**, and **identical**.
+
+It is sometimes possible for **amendments** to appear in the `related_bills` field. Congress will list these as related when the amendment in question is essentially an entire bill, and is related.
 
 ### Official activity
 
