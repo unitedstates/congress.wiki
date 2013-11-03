@@ -1,6 +1,6 @@
 <br/>
 
-This project gathers and produces public domain data about legislation in Congress. See the [README](README.md) for how to set up this project to run locally. Also see [congress-legislators](https://github.com/unitedstates/congress-legislators) for related data. This project is a part of [theunitedstates.io](theunitedstates.io).
+This project gathers and produces public domain data about legislation in Congress. See the [README](README.md) for how to set up this project to run locally. Also see [congress-legislators](https://github.com/unitedstates/congress-legislators) for related data about Members of Congress. This project is a part of [theunitedstates.io](theunitedstates.io).
 
 ## Download in bulk
 
