@@ -46,7 +46,7 @@ The [American Memory scraper](https://github.com/unitedstates/am_mem_law/tree/ma
 
 ## Output Data Format
 
-Every bill has a JSON file, data.json, with fields related to a bill's ID, status, names, sponsorship, amendments, and history. There is also a corresponding XML file, data.xml, which is roughly compatible with GovTrack's legacy data format; however, the XML format is not documented and is not particular recommended.
+Every bill has a JSON file, data.json, with fields related to a bill's ID, status, names, sponsorship, amendments, and history. There is also a corresponding XML file, data.xml, which is roughly compatible with GovTrack's legacy data format; however, the XML format is not documented, and is not particularly recommended.
 
 The output files are in the following location:
 
