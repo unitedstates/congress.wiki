@@ -65,6 +65,7 @@ The examples below use data excerpts where possible from [H.R. 3590](http://www.
   "number": "3590", 
   "congress": "111", 
   "introduced_at": "2009-09-17"
+  "updated_at": "2013-07-19T23:40:56-04:00"
 }
 ```
 
@@ -88,6 +89,8 @@ The bill number is a positive integer. Bills die at the end of a Congress and nu
 Bill IDs are of the form [bill_type][number]-[congress]. 
 
 All introduction dates are dates, not specific times.
+
+`updated_at` is the date and time that the JSON file was last saved. It reflects the time the scraper was run and is not metadata about the bill itself.
 
 ### Titles
 
@@ -177,10 +180,13 @@ A bill is assigned at most one "top term" which is set in `subjects_top_term`. A
 
 Two taxonomies of subject terms are used. From the 93rd through the 110th Congress [a very expansive taxonomy](https://www.govtrack.us/data/us/liv.xml) was used. The taxonomy of subject terms changed with the 111th Congress and got smaller ([main terms](https://www.govtrack.us/data/us/liv111.xml), [named entities](https://www.govtrack.us/data/us/crsnet.xml), [documentation on THOMAS](http://thomas.loc.gov/help/billsumm/terms.html)).
 
-### Bill history summary
+### Current status and bill history summary
 
 ```json
 {
+  "status": "ENACTED:SIGNED", 
+  "status_at": "2010-03-23", 
+
   "history": {
     "active": true, 
     "active_at": "2009-10-07T14:35:00-04:00", 
@@ -197,6 +203,8 @@ Two taxonomies of subject terms are used. From the 93rd through the 110th Congre
   }
 }
 ```
+
+The `status` property gives the current status of the bill, and `status_at` gives the date or timestamp when the bill transitioned to that status. The values for `status` are documented at the end of this page.
 
 The ``history`` section contains a number of useful flags and timestamps documenting the life cycle of a bill. Timestamps can be either dates or datetimes. The fields are:
 
@@ -281,15 +289,50 @@ Unfortunately at the time of writing I can't find an example of this.
       "activity": [
         "referral"
       ], 
-      "committee": "House Ways and Means"
+      "committee": "House Ways and Means", 
+      "committee_id": "HSWM"
     }
   ]
 }
 ```
 
-Bills, upon introduction, are typically referred to one or more committees. The `committees` object will list which committees have what relation to the bill, by the name they are referenced on [THOMAS.gov](http://thomas.loc.gov). If the committee is a subcommittee, the name of the subcommittee will appear in a `subcommittee` field, with its parent committee named in the `committee` field.
+Bills are typically referred to one or more committees shortly after introduction. The `committees` object will list which committees have what relation to the bill. The fields on each committee object are:
 
-To normalize committee names into common unique identifiers, use our [committees-historical.yaml](https://github.com/unitedstates/congress-legislators/blob/master/committees-historical.yaml). Committee names can change over time.
+`committee`: The name of the committee as it is referenced on [THOMAS.gov](http://thomas.loc.gov). If the committee is a subcommittee, the name of the subcommittee will appear in a `subcommittee` field, with its parent committee named in the `committee` field.
+
+`committee_id`: The ID of the committee in [committees-historical.yaml](https://github.com/unitedstates/congress-legislators/blob/master/committees-historical.yaml), and, for current bills, in [committees-current.yaml](https://github.com/unitedstates/congress-legislators/blob/master/committees-current.yaml). As with `committee`, if this object is for a subcommittee, this is the parent committee's id.
+
+When this object refers to a relation to a subcommittee, then `subcommittee` and `subcommittee_id` will also be set. Here is an example from S. 609 in the 113th Congress:
+
+```json
+{
+  "committees": [
+    {
+      "activity": [
+        "referral", 
+        "markup", 
+        "reporting", 
+        "in committee"
+      ], 
+      "committee": "Senate Energy and Natural Resources", 
+      "committee_id": "SSEG"
+    }, 
+    {
+      "activity": [
+        "hearings"
+      ], 
+      "committee": "Senate Energy and Natural Resources", 
+      "committee_id": "SSEG", 
+      "subcommittee": "Subcommittee on Public Lands, Forests, and Mining", 
+      "subcommittee_id": "03"
+    }
+  ]
+}
+```
+
+`subcommittee`: The name of the subcommittee as it is referenced on [THOMAS.gov](http://thomas.loc.gov).
+
+`subcommittee_id`: The ID of the subcommittee. It is a two-digit number-like string, and is unique within a committee. See the committee YAML files linked above.
 
 ### Amendments
 
@@ -316,7 +359,7 @@ Any amendments introduced in relation to this bill. Amendment IDs are of the for
 
 Almost all the time, the ``amendment_type`` is the ``chamber`` ("h" or "s"). In the 97th and 98th Congresses, there appear some "Senate Unprinted Amendments". For these amendments, the ``amendment_type`` is "su".
 
-More detailed amendment information is not yet part of this project, but we plan to include it soon.
+Amendments have at least five numbering systems. The number here is the number according to the Library of Congress in their "S.Amdt./S.Up.Amdt./H.Amdt." numbering system.
 
 ### Related bills
 
@@ -326,20 +369,33 @@ More detailed amendment information is not yet part of this project, but we plan
     {
       "bill_id": "hconres254-111", 
       "reason": "related"
+      "type": "bill"
     },
     {
       "bill_id": "hr4872-111", 
       "reason": "related"
+      "type": "bill"
     }
   ]
 }
 ```
 
-The IDs and relationships of related bills. It's not highly useful - values for `reason` include: **related**, **unknown**, and **identical**.
+The IDs and relationships of related bills and related amendments. The example above includes only related bills.
 
-It is sometimes possible for **amendments** to appear in the `related_bills` field. Congress will list these as related when the amendment in question is essentially an entire bill, and is related.
+When `type` is `bill`, `bill_id` is set to the related bill and is in the same format as described earlier.
 
-### Official activity
+When `type` is `amendment`, `amendment_id` will identify the related amendment (and again is in the same format as described in the section above on amendments). We believe the Library of Congress will list related amendments when the amendment in question is essentially an entire bill. It is rare.
+
+`reason` is one of:
+
+* `identical`: A bill with identical substantive text.
+* `related` and `unknown`: Other related bill.
+* `supersedes`: The named bill superseded the bill represented by this file.
+* `rule`: The named bill sets the rules under which bill represented by this file will be considered. (This is a "providing for the consideration" resolution.)
+* `included-in`: The text of the named bill was included the bill represented by this file.
+* `ruled-by`: The bill represented by this file "provides for the consideration of" the named bill.
+
+### Detailed history of activities
 
 ```json
 {
@@ -406,7 +462,7 @@ It is sometimes possible for **amendments** to appear in the `related_bills` fie
 }
 ```
 
-Many actions can occur to a bill over its life, and there will always be at least one (its referral to a committee). Every action has its text, a date or timestamp, and a list of any references to the Congressional Record where this action can be found.
+Many actions can occur to a bill over its life, and there will almost always be at least one (its referral to a committee). Every action has its text, a date or timestamp, and a list of any references to the Congressional Record where this action can be found.
 
 Where possible, metadata is parsed out of the text of an action to infer more information about it. Some actions will have a more specific ``type``, and any action that effects a change in the bill's state will have a ``state`` field. There are other specific fields for vote actions, such as the mechanism of the vote, and its number (if its mechanism was a roll call).
 
@@ -425,3 +481,36 @@ Where possible, metadata is parsed out of the text of an action to infer more in
 If a bill has been enacted as law, the `enacted_as` field will be present, with the public or private law number the bill turned into. They are typically cited in the form of "Public Law 111-148" or "Private Law 111-1".
 
 `law_type` can be either "public" or "private". Most laws are public. Private laws mean laws affecting a particular person or group. For example, sometimes individuals are granted citizenship directly through private laws, such as with [S. 4010 in the 111th Congress](http://beta.congress.gov/bill/111th-congress/senate-bill/4010).
+
+### Bill status codes
+
+We use fixed taxonomy to describe the current status of a bill. Bear in mind that the taxonomy is for status, which is a separate notion from the activity that got the bill into that status. Sometimes only one activity can lead to a status, but not always.
+
+* `INTRODUCED`. The bill or resolution was introduced but not yet referred to committee.
+`REFERRED`. The bill or resolution has been referred to committee in the originating chamber and needs committee action to continue.
+* `REPORTED`. The bill or resolution was reported by committee in the originating chamber and can now continue with floor debate in the originating chamber.
+
+* `PROV_KILL:SUSPENSIONFAILED`. The bill or resolution was brought up "under suspension of the rules" and failed that vote. It could be voted on again, so we call it provisionally killed. If the vote had passed, the status would have been a PASSED or PASS_OVER status.
+* `PROV_KILL:CLOTUREFAILED`. A Senate cloture vote was taken on the bill or resolution and the vote failed, meaning it was successfully filibustered. It is provisionally dead, in a sense. If the vote had succeeded, no status would be noted.
+
+* `FAIL:ORIGINATING:HOUSE`, `FAIL:ORIGINATING:SENATE`. The bill or resolution failed in its originating chamber, either in the House or Senate.
+
+* `PASSED:SIMPLERES`. A simple resolution has been passed in its originating chamber. This is the end of the life for a simple resolution.
+* `PASSED:CONSTAMEND`. A joint resolution which is proposing an amendment to the Constitution has passed both chambers in identical form. This is the end of the life for the resolution in the legislative branch. It goes on subsequently to the states.
+
+* `PASS_OVER:HOUSE`, `PASS_OVER:SENATE`. These status codes indicate the bill or joint or concurrent resolution has passed favorably in its originating chamber and now goes on to the other chamber. `PASS_OVER:HOUSE` means the House bill passed the House. These statuses are not used for simple resolutions.
+
+* `PASSED:CONCURRENTRES`. A concurrent resolution has been passed by both chambers in identical form. This is the end of the life for concurrent resolutions.
+
+* `FAIL:SECOND:HOUSE`, `FAIL:SECOND:SENATE`. The bill or resolution passed in its originating chamber but failed in the other chamber. `FAIL:SECOND:HOUSE` means the bill passed in the Senate but failed in the House.
+* `PASS_BACK:HOUSE`, `PASS_BACK:SENATE`. These status codes occur when a bill is passed in both chambers, but the second chamber made changes that the first chamber now has to agree to. The bill either goes to conference or "ping pong" ensues where the chambers go back and forth between passing the bill until no one makes any more changes. The final vote takes the bill to the status `PASSED:BILL`. `PASS_BACK:HOUSE` means the House voted and send the bill back to the Senate. Ping pong can go around and around, so `PASS_BACK:HOUSE` can be for both House and Senate bills.
+* `PROV_KILL:PINGPONGFAIL`. After both chambers have passed a bill or joint/concurrent resolution, if the second chamber made a change the chambers have to resolve their differences. When the second chamber's changes go back to the first chamber for a vote, if the vote fails it's a provisional failure since they can try again.
+* `PASSED:BILL`. A bill or a joint resolution not proposing an amendment to the constitution has been passed by both chambers in identical form. This is normally displayed as "Enrolled Bill." The bill will go on to the President next.
+
+* `ENACTED:SIGNED`. The president signed the bill.
+* `PROV_KILL:VETO`. A "PASSED:BILL" was vetoed by the President. A veto can be overridden. This status applies until an override attempt is made. If the bill was signed instead, the ENACTED status would have occurred instead. A pocket veto is indicated separately with `VETOED:POCKET` because it is final (and not a provisional kill). If no override is attempted, the bill's final status remains as `PROV_KILL:VETO`.
+* `VETOED:POCKET`. This status code is for bills that were pocket-vetoed, meaning the President does not sign the bill and Congress adjourns. The bill does not become law and Congress has no opportunity to override.
+* `VETOED:OVERRIDE_FAIL_ORIGINATING:HOUSE`, `VETOED:OVERRIDE_FAIL_ORIGINATING:SENATE`. Veto override failed in the House or Senate, the bill's originating chamber.
+* `VETOED:OVERRIDE_PASS_OVER:HOUSE`, `VETOED:OVERRIDE_PASS_OVER:SENATE`. These status codes indicate a veto override attempt was successful in the originating chamber, and that it is now up to the second chamber to attempt the override. The chamber named in the status is the chamber that just had a successful override vote.
+* `VETOED:OVERRIDE_FAIL_SECOND:HOUSE`, `VETOED:OVERRIDE_FAIL_SECOND:SENATE`. Veto override passed in the the originating chamber but failed in the second chamber.
+* `ENACTED:VETO_OVERRIDE`. The bill was vetoed but the veto was overridden in both chambers.
