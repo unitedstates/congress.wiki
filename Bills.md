@@ -69,7 +69,7 @@ The examples below use data excerpts where possible from [H.R. 3590](http://www.
 }
 ```
 
-Bills are uniquely identified by the combination of a Congress, bill type, and bill number. A "Congress" is a two-year period beginning at noon on January 3 following an election to noon on January 3 two years later. The 111th Congress was from January 2009 to January 2011. Because Congresses end so early in a calendar year, we often write 2009-2010 for shorthand. This timing of Congresses started in 1941 with the 77th Congress. Before that, the starting and ending dates of Congresses was irregular.
+Bills are uniquely identified by the combination of a Congress, bill type, and bill number. A "Congress" is a two-year period beginning at noon on January 3 following an election to noon on January 3 two years later. The 111th Congress was from January 2009 to January 2011. Because Congresses end so early in a calendar year, we often write 2009-2010 for shorthand. This timing of Congresses started in 1941 with the 77th Congress. Before that, the starting and ending dates of Congresses were irregular.
 
 Bill_type can be one of **hr**, **hres**, **hjres**, **hconres**, **s**, **sres**, **sjres**, **sconres**. These are distinct sorts of legislative documents. Two of these are for bills. The remaining are types of resolutions. It is important that when you display these types that you use the standard abbreviations.
 
@@ -278,7 +278,7 @@ The `number` field is called the "slip law number". It is assigned consecutively
 }
 ```
 
-A bill has at most one primary sponsor (`sponsor`) and zero or more `cosponsors`. Some bills do not have a sponsor. The sponsor of some bills is a committee!
+A bill has at most one primary sponsor (`sponsor`), and zero or more `cosponsors`. Some bills do not have a sponsor (this is rare). The sponsor of some bills is a committee!
 
 Information on the ``sponsor`` and ``cosponsors`` includes basic information on their name, state, district, title, and, for cosponsors, when they joined as a cosponsor. Sometimes cosponsors withdraw cosponsorship.
 
@@ -296,7 +296,7 @@ When a committee is the sponsor of a bill, the sponsor field will instead look l
 }
 ```
 
-Unfortunately at the time of writing I can't find an example of this.
+Unfortunately, at the time of writing I can't find an example of this.
 
 ### Committees
 
