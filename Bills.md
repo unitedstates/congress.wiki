@@ -50,7 +50,7 @@ Every bill has a JSON file, data.json, with fields related to a bill's ID, statu
 
 The output files are in the following location:
 
-    data/[congress]/[bill_type]/[bill_type][number]/data.{json.xml}
+    data/[congress]/bills/[bill_type]/[bill_type][number]/data.{json.xml}
 
 See the documentation for definitions of congress, bill_type, and number.
 
@@ -68,9 +68,24 @@ The examples below use data excerpts where possible from [H.R. 3590](http://www.
 }
 ```
 
-Bill IDs are of the form [bill_type][number]-[congress]. Bills are renumbered at the beginning of each elected Congress. A "Congress" is a two year period in which there are no nationwide elections to elect new members. The 111th Congress was from January 2009 to December 2010. In modern times, sessions of Congress begin in January and end in December, but this hasn't always been the case, and doesn't need to be.
+Bills are uniquely identified by the combination of a Congress, bill type, and bill number. A "Congress" is a two-year period beginning at noon on January 3 following an election to noon on January 3 two years later. The 111th Congress was from January 2009 to January 2011. Because Congresses end so early in a calendar year, we often write 2009-2010 for shorthand. This timing of Congresses started in 1941 with the 77th Congress. Before that, the starting and ending dates of Congresses was irregular.
 
-Bill types can be: **hr**, **hres**, **hjres**, **hconres**, **s**, **sres**, **sjres**, **sconres**.
+Bill_type can be one of **hr**, **hres**, **hjres**, **hconres**, **s**, **sres**, **sjres**, **sconres**. These are distinct sorts of legislative documents. Two of these are for bills. The remaining are types of resolutions. It is important that when you display these types that you use the standard abbreviations.
+
+* `hr`: "H.R. 1234". It stands for House of Representatives, but it is the prefix used for bills introduced in the House.
+* `hres`: "H.Res. 1234". It stands for House Simple Resolution.
+* `hconres`: "H.Con.Res. 1234". It stands for House Concurrent Resolution.
+* `hjres`: "H.J.Res. 1234". It stands for House Joint Resolution.
+* `s`: "S. 1234". It stands for Senate and it is the prefix used for bills introduced in the Senate. Any abbreviation besides "S." is incorrect.
+* `sres`: "S.Res. 1234". It stands for Senate Simple Resolution.
+* `sconres`: "S.Con.Res. 1234". It stands for Senate Concurrent Resolution.
+* `sjres`: "S.J.Res. 1234". It stands for Senate Joint Resolution.
+
+Simple resolutions only get a vote in their originating chamber. Concurrent resolutions get a vote in both chambers but do not go to the President. Neither has the force of law. Joint resolutions can be used either to propose an amendment to the constitution or to propose a law. When used to propose a law, they have exactly the same procedural steps as bills.
+
+The bill number is a positive integer. Bills die at the end of a Congress and numbering starts with 1 at the beginning of each new Congress.
+
+Bill IDs are of the form [bill_type][number]-[congress]. 
 
 All introduction dates are dates, not specific times.
 
@@ -84,16 +99,45 @@ All introduction dates are dates, not specific times.
   "titles": [
     {
       "as": null, 
+      "is_for_portion": false, 
       "title": "Health care reform bill", 
       "type": "popular"
     }, 
     {
-      "as": "enacted", 
+      "as": "introduced", 
+      "is_for_portion": false, 
+      "title": "Service Members Home Ownership Tax Act of 2009", 
+      "type": "short"
+    }, 
+    {
+      "as": "passed house", 
+      "is_for_portion": false, 
       "title": "Patient Protection and Affordable Care Act", 
       "type": "short"
     }, 
     {
+      "as": "passed house", 
+      "is_for_portion": false, 
+      "title": "Service Members Home Ownership Tax Act of 2009", 
+      "type": "short"
+    }, 
+    {
+      "as": "passed house", 
+      "is_for_portion": true, 
+      "title": "Biologics Price Competition and Innovation Act of 2009", 
+      "type": "short"
+    }, 
+    ...
+    {
+      "as": "enacted", 
+      "is_for_portion": false, 
+      "title": "Patient Protection and Affordable Care Act", 
+      "type": "short"
+    }, 
+    ...
+    {
       "as": "amended by senate", 
+      "is_for_portion": false, 
       "title": "An act entitled The Patient Protection and Affordable Care Act.", 
       "type": "official"
     }
@@ -105,10 +149,14 @@ Bills can have "official" descriptive titles (almost always), "short" catchy tit
 
 Popular titles are assigned by the Library of Congress, and can be added at any time.
 
+A bill may have multiple titles for any given stage. `is_for_portion` is `true` when the title is for a portion of the bill, and these titles should not be used when choosing a title for display for the entire bill. See the `current_title_for` function for how to chose a bill title for display, if you do not want to use the titles we've already picked out.
+
 ### Summary and keywords
 
 ```json
 {
+  "subjects_top_term": "Health", 
+
   "subjects": [
     "Abortion", 
     "Administrative law and regulatory procedures", 
@@ -125,32 +173,50 @@ Popular titles are assigned by the Library of Congress, and can be added at any 
 
 The Library of Congress assigns official summaries to some bills, and official keywords to most bills. These values are written by a human in the Library of Congress, and are not usually present when information on the bill is first published. They can be added at any time.
 
-### Bill history
+A bill is assigned at most one "top term" which is set in `subjects_top_term`. A bill's subject may change through its life cycle, and we believe the Library of Congress adds subject terms cumulatively. Thus by the end of life of a bill, some subject may appear to not be relevant (anymore).
+
+Two taxonomies of subject terms are used. From the 93rd through the 110th Congress [a very expansive taxonomy](https://www.govtrack.us/data/us/liv.xml) was used. The taxonomy of subject terms changed with the 111th Congress and got smaller ([main terms](https://www.govtrack.us/data/us/liv111.xml), [named entities](https://www.govtrack.us/data/us/crsnet.xml), [documentation on THOMAS](http://thomas.loc.gov/help/billsumm/terms.html)).
+
+### Bill history summary
 
 ```json
 {
   "history": {
+    "active": true, 
+    "active_at": "2009-10-07T14:35:00-04:00", 
+    "awaiting_signature": false, 
+    "enacted": true, 
+    "enacted_at": "2010-03-23", 
     "house_passage_result": "pass", 
-    "house_passage_result_at": "2010-03-21T22:48:00-05:00", 
+    "house_passage_result_at": "2010-03-21T22:48:00-04:00", 
     "senate_cloture_result": "pass", 
     "senate_cloture_result_at": "2009-12-23", 
     "senate_passage_result": "pass", 
     "senate_passage_result_at": "2009-12-24", 
-    "vetoed": false,
-    "awaiting_signature": false, 
-    "enacted": true, 
-    "enacted_at": "2010-03-23"
+    "vetoed": false
   }
 }
 ```
 
-The ``history`` section contains a number of useful flags and timestamps for documenting the life cycle of a bill. Timestamps can be either dates or times.
+The ``history`` section contains a number of useful flags and timestamps documenting the life cycle of a bill. Timestamps can be either dates or datetimes. The fields are:
 
-Not appearing above: ``house_override_result``, ``house_override_result_at``, ``senate_override_result``, ``senate_override_result_at`` document results and times for attempts to override a veto. 
+* `active`: `true` if the bill has activity beyond the typical introductory activities all bills go through (mostly referrals). The `_at` field is the date of the first such activity.
 
-``vetoed_at`` and ``awaiting_signature_since`` will be present as dates or timestamps if their corresponding flag fields are set to ``true``.
+* `house_passage_result`/`senate_passage_result`: The result of the (first) House/Senate vote on passage: `pass` or `fail`. (This excludes ping-pong and conference report votes.)
 
-### Sponsorships
+* `senate_cloture_result*: The result of the most recent Senate cloture vote on passage of the bill.
+
+* `vetoed`: `true` if the bill was vetoed.
+
+* `house_override_result`/`senate_override_result`: Present if a veto override occurs, and is either `pass` or `fail`.
+
+* `enacted`: `true` if the bill was enacted.
+
+* `awaiting_signature`: `true` in bills that have been sent to the President for signature but have not yet been enacted or voted. The time field for this one is `awaiting_signature_since`.
+
+The `_at` field is the data or datetime on which the corresponding event occurred. It is present only if the event occurred.
+
+### Sponsor and Co-sponsors
 
 ```json
 {
@@ -158,16 +224,17 @@ Not appearing above: ``house_override_result``, ``house_override_result_at``, ``
     "district": "15", 
     "name": "Rangel, Charles B.", 
     "state": "NY", 
-    "thomas_id": "944", 
-    "title": "Rep"
-  },
+    "thomas_id": "00944", 
+    "title": "Rep", 
+    "type": "person"
+  }, 
   "cosponsors": [
     {
       "district": "31", 
       "name": "Becerra, Xavier", 
       "sponsored_at": "2009-09-17", 
       "state": "CA", 
-      "thomas_id": "70", 
+      "thomas_id": "00070", 
       "title": "Rep", 
       "withdrawn_at": null
     }, 
@@ -176,17 +243,34 @@ Not appearing above: ``house_override_result``, ``house_override_result_at``, ``
       "name": "Berkley, Shelley", 
       "sponsored_at": "2009-09-17", 
       "state": "NV", 
-      "thomas_id": "1576", 
+      "thomas_id": "01576", 
       "title": "Rep", 
       "withdrawn_at": null
-    }
+    }, 
+    ...
   ]
 }
 ```
 
-Information on the ``sponsor`` (almost always present) and ``cosponsors`` (sometimes present) includes basic information on their name, state, district, title, and when they sponsored a bill. Sometimes, cosponsors withdraw cosponsorship.
+A bill has at most one primary sponsor (`sponsor`) and zero or more `cosponsors`. Some bills do not have a sponsor. The sponsor of some bills is a committee!
+
+Information on the ``sponsor`` and ``cosponsors`` includes basic information on their name, state, district, title, and, for cosponsors, when they joined as a cosponsor. Sometimes cosponsors withdraw cosponsorship.
 
 The most useful field here is the ``thomas_id``. This can be used in conjunction with the dataset at [congress-legislators](https://github.com/unitedstates/congress-legislators) to find much more information about the legislator - including their IDs in other useful systems.
+
+When a committee is the sponsor of a bill, the sponsor field will instead look like this:
+
+```json
+{
+  "sponsor": {
+    "type": "committee", 
+    "name": "....", 
+    "committee_id": "..."
+  }, 
+}
+```
+
+Unfortunately at the time of writing I can't find an example of this.
 
 ### Committees
 
