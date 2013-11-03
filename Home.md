@@ -97,5 +97,5 @@ Current and archival data is also available from GovTrack using the rsync protoc
 
 Our scrapers output both JSON and XML. Currently only the JSON format is documented. See:
 
-* [Bills](Bills)
+* [Bills](bills)
 
