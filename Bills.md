@@ -200,11 +200,21 @@ Two taxonomies of subject terms are used. From the 93rd through the 110th Congre
     "senate_passage_result": "pass", 
     "senate_passage_result_at": "2009-12-24", 
     "vetoed": false
+  },
+
+  "enacted_as": {
+    "congress": "111", 
+    "law_type": "public", 
+    "number": "148"
   }
 }
 ```
 
+#### Current status
+
 The `status` property gives the current status of the bill, and `status_at` gives the date or timestamp when the bill transitioned to that status. The values for `status` are documented at the end of this page.
+
+#### History
 
 The ``history`` section contains a number of useful flags and timestamps documenting the life cycle of a bill. Timestamps can be either dates or datetimes. The fields are:
 
@@ -223,6 +233,14 @@ The ``history`` section contains a number of useful flags and timestamps documen
 * `awaiting_signature`: `true` in bills that have been sent to the President for signature but have not yet been enacted or voted. The time field for this one is `awaiting_signature_since`.
 
 The `_at` field is the data or datetime on which the corresponding event occurred. It is present only if the event occurred.
+
+#### Becoming law
+
+If a bill has been enacted as law, the `enacted_as` field will be present. In this case, H.R. 3590 became "Public Law 111-148".
+
+`law_type` can be either "public" or "private". Most laws are public. Private laws mean laws affecting a particular person or group. For example, sometimes individuals are granted citizenship directly through private laws, such as with [S. 4010 in the 111th Congress](http://beta.congress.gov/bill/111th-congress/senate-bill/4010). Enacted bills are typically cited in the form of "Public Law 111-148" or "Private Law 111-1".
+
+The `number` field is called the "slip law number". It is assigned consecutively starting with 1 at the start of each Congress as each new law is enacted. The number is assigned by the National Archives and Records Administration as it files away the actual document signed by the President.
 
 ### Sponsor and Co-sponsors
 
@@ -410,26 +428,28 @@ When `type` is `amendment`, `amendment_id` will identify the related amendment (
       ], 
       "text": "Considered by Senate.", 
       "type": "action"
-    }, 
+    },
+    ...
     {
       "acted_at": "2009-12-24", 
       "how": "roll", 
       "references": [
         {
-          "reference": "CR S13890-142124", 
+          "reference": "CR S13890-14212", 
           "type": "text"
         }
       ], 
       "result": "pass", 
       "roll": "396", 
-      "state": "PASS_BACK:SENATE", 
+      "status": "PASS_BACK:SENATE", 
       "text": "Passed Senate with an amendment and an amendment to the Title by Yea-Nay Vote. 60 - 39. Record Vote Number: 396.", 
       "type": "vote", 
       "vote_type": "vote2", 
       "where": "s"
     }, 
+    ...
     {
-      "acted_at": "2010-03-21T22:48:00-05:00", 
+      "acted_at": "2010-03-21T22:48:00-04:00", 
       "how": "roll", 
       "references": [
         {
@@ -439,7 +459,8 @@ When `type` is `amendment`, `amendment_id` will identify the related amendment (
       ], 
       "result": "pass", 
       "roll": "165", 
-      "state": "PASSED:BILL", 
+      "status": "PASSED:BILL", 
+      "suspension": null, 
       "text": "On motion that the House agree to the Senate amendments Agreed to by recorded vote: 219 - 212 (Roll no. 165).", 
       "type": "vote", 
       "vote_type": "pingpong", 
@@ -453,8 +474,11 @@ When `type` is `amendment`, `amendment_id` will identify the related amendment (
     }, 
     {
       "acted_at": "2010-03-23", 
+      "congress": "111", 
+      "law": "public", 
+      "number": "148", 
       "references": [], 
-      "state": "ENACTED:SIGNED", 
+      "status": "ENACTED:SIGNED", 
       "text": "Became Public Law No: 111-148.", 
       "type": "enacted"
     }
@@ -462,25 +486,55 @@ When `type` is `amendment`, `amendment_id` will identify the related amendment (
 }
 ```
 
-Many actions can occur to a bill over its life, and there will almost always be at least one (its referral to a committee). Every action has its text, a date or timestamp, and a list of any references to the Congressional Record where this action can be found.
+Many actions can occur to a bill over its life, and there will almost always be at least one (its referral to a committee). Every action has:
 
-Where possible, metadata is parsed out of the text of an action to infer more information about it. Some actions will have a more specific ``type``, and any action that effects a change in the bill's state will have a ``state`` field. There are other specific fields for vote actions, such as the mechanism of the vote, and its number (if its mechanism was a roll call).
+* `text`: The action line as entered by House, Senate, or Library of Congress staff and as it appears on THOMAS.
+* `acted_at`: The date or datetime at which the action occurred.
+* `references`: A list of references to Congressional Record pages that document the action.
+* `type`: The normalized type of the action (see below).
 
-### Becoming Law
+If the action occurs in a committee, the action object will also have:
 
-```json
-{
-  "enacted_as": {
-    "congress": "111", 
-    "law_type": "public", 
-    "number": "148"
-  }
-}
-```
+* `in_committee`: The committee in which the activity occurred. It is the full committee name.
+* `in_subcommittee`: The committee in which the activity occurred. It is the subcommittee's name.
 
-If a bill has been enacted as law, the `enacted_as` field will be present, with the public or private law number the bill turned into. They are typically cited in the form of "Public Law 111-148" or "Private Law 111-1".
+There are three other optional fields:
 
-`law_type` can be either "public" or "private". Most laws are public. Private laws mean laws affecting a particular person or group. For example, sometimes individuals are granted citizenship directly through private laws, such as with [S. 4010 in the 111th Congress](http://beta.congress.gov/bill/111th-congress/senate-bill/4010).
+* `status`: If the action causes a change in the status of the bill, this has the new status of the bill after this action (see the documentation of status codes below).
+* `committees`: A list of any related committees.
+* `bill_ids`: A list of any related bills.
+
+Where possible, metadata is parsed out of the text of an action to infer more information about it. Some actions will have a more specific ``type``.
+
+#### Votes
+
+When `type` is `vote`, this action is a vote in the House or Senate on the passage of the bill, including ping pong votes, conference report votes, and veto-overrides. 
+
+* `vote_type` is one of `vote` (vote on passage in originating chamber), `vote2` (vote on passage in second chamber), `pingpong` (votes on passage after the first two, i.e. ping pong votes), `conference` (vote on a conference report), `override` (veto override), and `cloture` (Senate vote on cloture on the motion to pass). For `vote2` and `pingpong` votes, you'll need to check the `status` to see if the chamber amended the bill (i.e. is the bill done or does it go back to the other chamber).
+* `how` is `roll` if this is a roll call vote, in which case `roll` is set to the roll call vote number. Otherwise this is a free-form text field describing the vote type, such as `unanimous consent`.
+* `where` is `h` or `s` indicating the chamber of the vote.
+* `result` is `pass` or `fail`.
+* `suspension` is `true` when this is a House vote "under suspension of the rules", which is a special voting mode that requires a higher threshold to pass.
+
+#### Committee action types
+
+`type` can be:
+
+* `referral` when the bill is referred to a committee (which could occur in either chamber).
+* `reported`, `hearings`, or `discharged`, in which case `committee` will give the name of the committee that reported, held a hearing, or discharged the bill.
+
+#### White House action and enacting action types
+
+`type` can be:
+
+* `topresident`, which indicates when the bill is sent to the President to be signed.
+* `signed`, when the President signs the bill (but it may not be administratively enacted yet).
+* `vetoed`, when the President vetoes the bill. `pocket` is set to `1` when this is a pocket veto.
+* `enacted`, when the bill is administratively considered enacted. `law`, `congress`, `number` are also set (see the `enacted` property on bills above).
+
+#### Other action types
+
+Type may also be `calendar`, but this is not ever useful. Don't use this. It is a formal action that has no significance.
 
 ### Bill status codes
 
