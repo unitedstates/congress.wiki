@@ -112,7 +112,7 @@ The `statutes.py` scraper extracts bill metadata from these MODS files and bill 
 
 First download the Statutes at Large from GPO:
 
-    ./run fdsys --collections=STATUTE --store=pdfs --granules
+    ./run fdsys --collections=STATUTE --store=mods,pdf --granules
 
 Then run this scraper:
 
