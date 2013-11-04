@@ -34,7 +34,7 @@ Then run the scraper. You can run it in various forms:
     ./run statutes --year=1951
     ./run statutes --years=1951-1972
 
-This outputs the same sort of bill JSON and XML as the `bills.py` scraper. It also outputs bill text metadata files, and it can also be used to output bill text (but see the bill text documentation wiki page for that).
+This outputs the same sort of bill JSON and XML as the `bills.py` scraper. It also outputs bill text metadata files, and it can also be used to output bill text itself (see the [Bill Text](bill-text) documentation).
 
 The Statutes at Large are available from GPO from the 82nd Congress to the present. But starting with the 93rd Congress (1973), you should get bill metadata from `bills.py` instead.
 
