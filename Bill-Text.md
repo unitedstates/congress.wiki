@@ -121,6 +121,8 @@ This processes all downloaded statutes files in the period of time for which nor
     data/82/bills/hr/hr1/text-versions/enr/data.json
     data/82/bills/hr/hr1/text-versions/enr/document.txt
 
+Of course, we only get bill text for the `enr` (Enrolled) status of bills.
+
 When `--extracttext` is given, the PDF is converted to text using "pdftotext -layout" and they are stored in the usual place for bill text in plain text format (as indicated above). The text file is UTF-8 encoded (like normal) and has form-feed characters marking page breaks.
 
 If --linkpdf is given, then *hard links* are created from where the PDF should be for bill text to where the PDF has been downloaded in the fdsys directory, i.e.:
