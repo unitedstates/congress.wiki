@@ -106,7 +106,7 @@ Use bill_versions if you only need the MODS and JSON files, or to update the JSO
 
 ### Bill text via the Statutes at Large
 
-The `statutes.py` scraper extracts bill metadata and bill text from the U.S. Statutes at Large, which is the final compilation of enacted bills and agreed-to concurrent resolutions that is published after the end of each Congress. We can use the Statutes at Large to fill in bill text *for enacted bills and agreed-to concurrent resolutions* from 1951 to 1992, since there is no comprehensive source of bill text in that period. See the documentation on [Bills](wiki/bills) for how to run this scraper to generate bill metadata.
+The `statutes.py` scraper extracts bill metadata and bill text from the U.S. Statutes at Large, which is the final compilation of enacted bills and agreed-to concurrent resolutions that is published after the end of each Congress. We can use the Statutes at Large to fill in bill text *for enacted bills and agreed-to concurrent resolutions* from 1951 to 1992, since there is no comprehensive source of bill text in that period. See the documentation on [Bills](bills) for how to run this scraper to generate bill metadata.
 
 First download the Statutes at Large from GPO:
 
