@@ -106,7 +106,9 @@ Use bill_versions if you only need the MODS and JSON files, or to update the JSO
 
 ### Bill text via the Statutes at Large
 
-The `statutes.py` scraper extracts bill metadata and bill text from the U.S. Statutes at Large, which is the final compilation of enacted bills and agreed-to concurrent resolutions that is published after the end of each Congress. We can use the Statutes at Large to fill in bill text *for enacted bills and agreed-to concurrent resolutions* from 1951 to 1992, since there is no comprehensive source of bill text in that period. See the documentation on [Bills](bills) for how to run this scraper to generate bill metadata.
+The U.S. Statutes at Large is the final compilation of enacted bills and agreed-to concurrent resolutions that is published after the end of each Congress. The Government Printing Office has digitized and OCR'd the Statutes at Large from 1951 forward and has separated the whole-volume PDFs into smaller PDFs, one for each bill, with corresponding MODS metadata files.
+
+The `statutes.py` scraper extracts bill metadata from these MODS files and bill text from the text layer of the PDFs. The quality of the OCR is not very good. But it's what we have. We can use the Statutes at Large to fill in bill text *for enacted bills and agreed-to concurrent resolutions* from 1951 to 1992, since there is no comprehensive source of bill text in that period. See the documentation on [Bills](bills) for how to run this scraper to generate bill metadata.
 
 First download the Statutes at Large from GPO:
 
@@ -114,14 +116,14 @@ First download the Statutes at Large from GPO:
 
 Then run this scraper:
 
-    ./run statutes --volumes=87-106 --textversions --extracttext
+    ./run statutes --volumes=65-106 --textversions --extracttext
 
-This processes all downloaded statutes files in the period of time for which normal bill text is not available, and it saves bill text files, e.g.:
+This processes all downloaded statutes files in the period of time for which normal bill text is not available (1951 to 1992, 82nd-102nd Congresses), and it saves bill text files, e.g.:
 
     data/82/bills/hr/hr1/text-versions/enr/data.json
     data/82/bills/hr/hr1/text-versions/enr/document.txt
 
-Of course, we only get bill text for the `enr` (Enrolled) status of bills.
+Of course, we only get bill text for the `enr` (Enrolled) status of bills. Note that without the `--textversions` flag, this would possibly overwrite bill metadata for the 93rd-102nd Congress created by the `bills` scraper, so be careful about that.
 
 When `--extracttext` is given, the PDF is converted to text using "pdftotext -layout" and they are stored in the usual place for bill text in plain text format (as indicated above). The text file is UTF-8 encoded (like normal) and has form-feed characters marking page breaks.
 
