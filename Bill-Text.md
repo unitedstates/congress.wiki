@@ -106,7 +106,28 @@ Use bill_versions if you only need the MODS and JSON files, or to update the JSO
 
 ### Bill text via the Statutes at Large
 
-`statutes.py` TBD
+The `statutes.py` scraper extracts bill metadata and bill text from the U.S. Statutes at Large, which is the final compilation of enacted bills and agreed-to concurrent resolutions that is published after the end of each Congress. We can use the Statutes at Large to fill in bill text *for enacted bills and agreed-to concurrent resolutions* from 1951 to 1992, since there is no comprehensive source of bill text in that period. See the documentation on [Bills](wiki/bills) for how to run this scraper to generate bill metadata.
+
+First download the Statutes at Large from GPO:
+
+    ./run fdsys --collections=STATUTE --store=pdfs --granules
+
+Then run this scraper:
+
+    ./run statutes --volumes=87-106 --textversions --extracttext
+
+This processes all downloaded statutes files in the period of time for which normal bill text is not available, and it saves bill text files, e.g.:
+
+    data/82/bills/hr/hr1/text-versions/enr/data.json
+    data/82/bills/hr/hr1/text-versions/enr/document.txt
+
+When `--extracttext` is given, the PDF is converted to text using "pdftotext -layout" and they are stored in the usual place for bill text in plain text format (as indicated above). The text file is UTF-8 encoded (like normal) and has form-feed characters marking page breaks.
+
+If --linkpdf is given, then *hard links* are created from where the PDF should be for bill text to where the PDF has been downloaded in the fdsys directory, i.e.:
+
+    data/82/bills/hr/hr1/text-versions/enr/document.pdf
+
+You can also use `--volume=65`, `--volumes=65-86`, `--year=1951`, or `--years=1951-1972` to limit which files are created.
 
 ### Cato Institute Deepbills Project XML
 
