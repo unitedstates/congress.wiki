@@ -100,3 +100,6 @@ Our scrapers output both JSON and XML. Currently only the JSON format is documen
 * [Bills](wiki/bills)
 * [Bill Text](wiki/bill-text)
 * [Amendments](wiki/amendments)
+* [Votes](wiki/votes)
+* [Nominations](wiki/nominations)
+* [Committee Meetings](wiki/Committee Meetings)
