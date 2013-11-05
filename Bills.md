@@ -6,13 +6,13 @@ Bill data is primarily collected by the `bills.py` scraper, which covers 1973 to
 
 `bills.py` collects data from [THOMAS.gov](http://thomas.gov), an official source for legislative information, run by the Library of Congress, which covers 1973 (93rd Congress) to the present. You'll normally run this script like this:
 
-     ./run bills --congress=113 [--force [--fast] ]
+     ./run bills [--force [--fast] ]
 
 The script will normally cache all downloaded pages and will not re-fetch anything from the network. Add `--force` to ignore the cache and fetch every remote page anew. It's recommended to do this only once or twice a day, as THOMAS is not updated in real time, and most information is delayed by a day.
 
 Re-fetching every page may take a long time, so we also have a `--fast` flag which will have the script only download bills that appear to have new activity based on whether the bill's search result listing on pages like http://thomas.loc.gov/cgi-bin/bdquery/d?d113:0:./list/bss/d113HR.lst: have changed. This doesn't detect all changes to a bill, but it results in a much faster scrape by not having to fetch the pages for every bill. You should still do a complete re-download (without --fast) every so often to ensure data is fully current.
 
-There are various other options. To limit it to 10 House simple resolutions in the 111th Congress, use the `limit` and `bill_type` flags. To get only a specific bill, pass in the ID for that bill. For example, S. 968 in the 112th congress's ID is `s968-112`:
+There are various other options. To limit it to 10 House simple resolutions in the 111th Congress, use the `limit`, `bill_type`, and `congress` flags. To get only a specific bill, pass in the ID for that bill. For example, S. 968 in the 112th congress's ID is `s968-112`:
 
     ./run bills --limit=10 --bill_type=hres --congress=111
     ./run bills --bill_id=s968-112
