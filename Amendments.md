@@ -6,9 +6,9 @@ This scraper works very similarly to `bills.py`, so please familiarize yourself 
 
 Normally you will run the scraper like this:
 
-    ./run amendments --congress=113 [--force [--fast] ]
+    ./run amendments [--force [--fast] ]
 
-You can supply some of the same kinds of flags when scraping amendments, including `--force`, `--fast`, `--limit`, `--amendment_type`, and `--amendment_id`. Use `--bill_id` to get the amendments related to a particular bill.
+You can supply some of the same kinds of flags when scraping amendments, including `--force`, `--fast`, `--limit`, `--amendment_type`, `--congress`, and `--amendment_id`. Use `--bill_id` to get the amendments related to a particular bill.
 
     # fetches 10 House amendments from the 111th Congress
     ./run amendments --limit=10 --amendment_type=hamdt --congress=111
