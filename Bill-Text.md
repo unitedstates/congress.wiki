@@ -67,7 +67,7 @@ We have four scrapers that produce bill text files:
 
 * Cato Institute Deepbills Project XML: `deepbills.py` for the [Cato Institute Deepbills Project](http://www.cato.org/resources/data), which creates better XML for bills starting with the 113th Congress (2013).
 
-## Bill text via FDSys
+### Bill text via FDSys
 
 The `fdsys.py` scraper provides infrastructure for various GPO FDSys-fetching tasks, including fetching bill text.
 
