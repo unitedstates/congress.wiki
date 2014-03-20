@@ -573,3 +573,4 @@ We use fixed taxonomy to describe the current status of a bill. Bear in mind tha
 * `VETOED:OVERRIDE_PASS_OVER:HOUSE`, `VETOED:OVERRIDE_PASS_OVER:SENATE`. These status codes indicate a veto override attempt was successful in the originating chamber, and that it is now up to the second chamber to attempt the override. The chamber named in the status is the chamber that just had a successful override vote.
 * `VETOED:OVERRIDE_FAIL_SECOND:HOUSE`, `VETOED:OVERRIDE_FAIL_SECOND:SENATE`. Veto override passed in the the originating chamber but failed in the second chamber.
 * `ENACTED:VETO_OVERRIDE`. The bill was vetoed but the veto was overridden in both chambers.
+* `ENACTED:TENDAYRULE`: The bill became law pursuant to the "ten Days (Sundays excepted)" provision of the Constitution, when a bill is neither signed nor vetoed. This has happened only six times since the 93rd Congress, none recently.
