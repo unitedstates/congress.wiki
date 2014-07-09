@@ -78,7 +78,7 @@ These fields describe what the vote was about.
 }
 ```
 
-The `required` field indicates what was required for the vote to succeed. This is a string as provided by the House or Senate.
+The `requires` field indicates what was required for the vote to succeed. This is a string as provided by the House or Senate.
 
 `result` and `result_text` are free-form strings indicating the result of the vote, as given by the House and Senate.
 
