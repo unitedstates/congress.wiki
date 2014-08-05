@@ -13,7 +13,7 @@ Each file contains an array of committee meeting objects which look like:
 
 ```json
   {
-    "bills": [
+    "bill_ids": [
       "hr1897-113", 
       "hr1951-113", 
       "hres131-113"
@@ -77,7 +77,7 @@ The date and time of the meeting in local time (`occurs_at`), the meeting's loca
 
 ```json
   {
-    "bills": [
+    "bill_ids": [
       "hr1897-113", 
       "hr1951-113", 
       "hres131-113"
