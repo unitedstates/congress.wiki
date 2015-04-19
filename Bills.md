@@ -67,7 +67,7 @@ The examples below use data excerpts where possible from [H.R. 3590](http://www.
   "bill_type": "hr", 
   "number": "3590", 
   "congress": "111", 
-  "introduced_at": "2009-09-17"
+  "introduced_at": "2009-09-17",
   "updated_at": "2013-07-19T23:40:56-04:00"
 }
 ```
