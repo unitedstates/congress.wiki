@@ -225,7 +225,7 @@ The ``history`` section contains a number of useful flags and timestamps documen
 
 * `house_passage_result`/`senate_passage_result`: The result of the (first) House/Senate vote on passage: `pass` or `fail`. (This excludes ping-pong and conference report votes.)
 
-* `senate_cloture_result*: The result of the most recent Senate cloture vote on passage of the bill.
+* `senate_cloture_result`: The result of the most recent Senate cloture vote on passage of the bill.
 
 * `vetoed`: `true` if the bill was vetoed.
 
