@@ -27,7 +27,7 @@ The output files are in the following location:
 
 See the (bills documentation)[Bills] for the definition of `congress`.
 
-The examples below use data excerpts where possible from [House Vote #202, 113th Congress, 1st Sesion](https://www.govtrack.us/congress/votes/113-2013/h202).
+The examples below use data excerpts where possible from [House Vote #202, 113th Congress, 1st Session](https://www.govtrack.us/congress/votes/113-2013/h202).
 
 ### Basic information
 
