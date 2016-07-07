@@ -1,23 +1,6 @@
 ## Running the Scraper
 
-The `amendments.py` scraper gathers information on floor amendments from THOMAS.gov, the official source of legislative status from the Library of Congress. THOMAS provides information on floor amendments from 1981 (97th Congress) forward. A floor amendment is an amendment to a bill, to a treaty, or to another floor amendment, introduced on the floor of the House or Senate (as opposed to in a committee).
-
-This scraper works very similarly to `bills.py`, so please familiarize yourself with the [bill scraper](bills) before reading on.
-
-Normally you will run the scraper like this:
-
-    ./run amendments [--force [--fast] ]
-
-You can supply some of the same kinds of flags when scraping amendments, including `--force`, `--fast`, `--limit`, `--amendment_type`, `--congress`, and `--amendment_id`. Use `--bill_id` to get the amendments related to a particular bill.
-
-    # fetches 10 House amendments from the 111th Congress
-    ./run amendments --limit=10 --amendment_type=hamdt --congress=111
-
-    # fetches only S.Amdt. 5 in the 112th Congress
-    ./run amendments --amendment_id=samdt5-112
-
-    # gets amendments related to H.R. 152 in the 113th Congress
-    ./run amendments --bill_id=hr152-113
+Amendments are scraped as a part of the [bill scraper](bills). The bill scraper outputs amendment files for any bill it processes. (As of July 2016 there is no longer a separate amendments scraper. Amendments on nominations are treaties are no longer scraped as the only source of structured data on amendments is via bills.)
 
 ## Output Data Format
 
