@@ -1,25 +1,28 @@
 ## Data Sources & Scripts
 
-Bill data is primarily collected by the `bills.py` scraper, which covers 1973 to the present. There are two other scrapers to cover earlier time periods.
+Bill data is primarily collected by the `bills.py` task, which covers 2013 to the present. There are two other scrapers to cover earlier time periods.
 
-### Contemporary Bills via the Library of Congress (1973-Present)
+### Contemporary Bills (2013-Present)
 
-`bills.py` collects data from [THOMAS.gov](http://thomas.gov), an official source for legislative information, run by the Library of Congress, which covers 1973 (93rd Congress) to the present. You'll normally run this script like this:
+`bills.py` collects data from [the official congressional XML data on legislation](https://github.com/usgpo/bill-status), which covers the 113th Congress (2013) to the present.
 
-     ./run bills [--force [--fast] ]
+This process has two parts. First, the XML data must be fetched from [GPO FDSys](https://www.gpo.gov/fdsys/bulkdata/BILLSTATUS). This script pulls the bill status XML and on subsequent runs only pulls new and changed files:
 
-The script will normally cache all downloaded pages and will not re-fetch anything from the network. Add `--force` to ignore the cache and fetch every remote page anew. It's recommended to do this only once or twice a day, as THOMAS is not updated in real time, and most information is delayed by a day.
+    ./run fdsys --collections=BILLSTATUS
 
-Re-fetching every page may take a long time, so we also have a `--fast` flag which will have the script only download bills that appear to have new activity based on whether the bill's search result listing on pages like http://thomas.loc.gov/cgi-bin/bdquery/d?d113:0:./list/bss/d113HR.lst: have changed. This doesn't detect all changes to a bill, but it results in a much faster scrape by not having to fetch the pages for every bill. You should still do a complete re-download (without --fast) every so often to ensure data is fully current.
+Then run the bills task to process any new and changed files:
 
-There are various other options. To limit it to 10 House simple resolutions in the 111th Congress, use the `limit`, `bill_type`, and `congress` flags. To get only a specific bill, pass in the ID for that bill. For example, S. 968 in the 112th congress's ID is `s968-112`:
+    ./run bills
 
-    ./run bills --limit=10 --bill_type=hres --congress=111
+It's recommended to do this two-step process no more than every 6 hours, as the data is not updated more frequently than that (and often really only once daily).
+
+To process only a specific bill, pass in the ID for that bill. For example, S. 968 in the 112th congress's ID is `s968-112`:
+
     ./run bills --bill_id=s968-112
 
-To download the complete bill text from GPO in HTML or PDF formats, pass in either or both using the ```--formats``` flag: (the (fdsys scraper for bill text)[bill-text] is more efficient, though)
+### Modern Historical Bills (1973-2012)
 
-    ./run bills --bill_id=s968-112 --formats=html,pdf
+Previously we were able to fetch bill information from 1973 (93rd Congress) through 2012 by screen scraping [THOMAS.gov](http://thomas.gov), the now-gone official source for legislative information run by the Library of Congress. THOMAS was shut down on July 5, 2016, and no screen scraper has been written for Congress.gov, so that information is no longer available in this project. The [GovTrack data](https://www.govtrack.us/developers) has this information as a final archive from THOMAS.
 
 ### Statutes via the Statutes at Large (1951-1972)
 
