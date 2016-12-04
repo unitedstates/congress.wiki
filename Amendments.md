@@ -108,17 +108,17 @@ An amendment may have a `description` or `purpose`, both, or neither. These fiel
 ```json
 {
   "sponsor": {
-    "district": null,
-    "name": "Helms, Jesse",
-    "state": "NC",
-    "thomas_id": "01359",
-    "title": "Sen",
+    "bioguide_id": "W000437", 
+    "district": null, 
+    "name": "Wicker, Roger F.", 
+    "state": "MS", 
+    "title": "Sen", 
     "type": "person"
   }
 }
 ```
 
-The sponsor of the amendment, if there is a sponsor, is set like in the example above. The `thomas_id` should be used to cross-reference with the congress-legislators YAML database. See [bills](bills) for more.
+The sponsor of the amendment, if there is a sponsor, is set like in the example above. The `bioguide_id` should be used to cross-reference with the congress-legislators YAML database. Historical data from GovTrack uses `thomas_id` in place of `bioguide_id`. See [bills](bills) for more.
 
 ### Introduction and status
 
