@@ -253,56 +253,46 @@ The `number` field is called the "slip law number". It is assigned consecutively
 ```json
 {
   "sponsor": {
-    "district": "15", 
-    "name": "Rangel, Charles B.", 
-    "state": "NY", 
-    "thomas_id": "00944", 
+    "bioguide_id": "C001062", 
+    "district": "11", 
+    "name": "Conaway, K. Michael", 
+    "state": "TX", 
     "title": "Rep", 
     "type": "person"
-  }, 
+  },
   "cosponsors": [
     {
-      "district": "31", 
-      "name": "Becerra, Xavier", 
-      "sponsored_at": "2009-09-17", 
-      "state": "CA", 
-      "thomas_id": "00070", 
+      "bioguide_id": "A000374", 
+      "district": "5", 
+      "name": "Abraham, Ralph Lee", 
+      "original_cosponsor": true, 
+      "sponsored_at": "2015-02-24", 
+      "state": "LA", 
       "title": "Rep", 
       "withdrawn_at": null
     }, 
     {
-      "district": "1", 
-      "name": "Berkley, Shelley", 
-      "sponsored_at": "2009-09-17", 
-      "state": "NV", 
-      "thomas_id": "01576", 
+      "bioguide_id": "A000370", 
+      "district": "12", 
+      "name": "Adams, Alma S.", 
+      "original_cosponsor": false, 
+      "sponsored_at": "2015-07-22", 
+      "state": "NC", 
       "title": "Rep", 
       "withdrawn_at": null
-    }, 
+    },
     ...
   ]
 }
 ```
 
-A bill has at most one primary sponsor (`sponsor`), and zero or more `cosponsors`. Some bills do not have a sponsor (this is rare). The sponsor of some bills is a committee!
+A bill has at most one primary sponsor (`sponsor`), and zero or more `cosponsors`.
 
 Information on the ``sponsor`` and ``cosponsors`` includes basic information on their name, state, district, title, and, for cosponsors, when they joined as a cosponsor. Sometimes cosponsors withdraw cosponsorship.
 
-The most useful field here is the ``thomas_id``. This can be used in conjunction with the dataset at [congress-legislators](https://github.com/unitedstates/congress-legislators) to find much more information about the legislator - including their IDs in other useful systems.
+The most useful field here is the ``bioguide_id``. This can be used in conjunction with the dataset at [congress-legislators](https://github.com/unitedstates/congress-legislators) to find much more information about the legislator - including their IDs in other useful systems.
 
-When a committee is the sponsor of a bill, the sponsor field will instead look like this:
-
-```json
-{
-  "sponsor": {
-    "type": "committee", 
-    "name": "....", 
-    "committee_id": "..."
-  }, 
-}
-```
-
-Unfortunately, at the time of writing I can't find an example of this.
+GovTrack's archival bill data files (through the 113th Congress) use a `thomas_id` in place of a `bioguide_id`.
 
 ### Committees
 
