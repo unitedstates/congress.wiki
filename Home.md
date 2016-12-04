@@ -2,13 +2,28 @@
 
 This project gathers and produces public domain data about legislation in Congress. See the [README](README.md) for how to set up this project to run locally. Also see [congress-legislators](https://github.com/unitedstates/congress-legislators) for related data about Members of Congress. This project is a part of [theunitedstates.io](http://theunitedstates.io).
 
+## Documentation
+
+Our scrapers output both JSON and XML. Currently only the JSON format is documented. See:
+
+* [Bills](wiki/bills)
+* [Bill Text](wiki/bill-text)
+* [Amendments](wiki/amendments)
+* [Votes](wiki/votes)
+* [Nominations](wiki/nominations)
+* [Committee Meetings](wiki/Committee Meetings)
+
 ## Download in bulk
 
 Bulk downloads of the data are provided by some of the maintainers.
 
-### Data from the Sunlight Foundation
+### Data from GovTrack.us
 
-Current and archival bill data is available for public download, hosted by the Sunlight Foundation. You can download ZIP files containing a JSON file for every bill in each Congress since 1973. Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
+Current and archival data is available from GovTrack using the rsync protocol. See [the instructions](https://www.govtrack.us/developers/data). The data available includes bill metadata (including historical bill data), bill text (MODS, plain text, XML, and historical bill text), votes, committee meetings, and amendments.
+
+### Old data from the Sunlight Foundation
+
+Archival bill data is available for public download, hosted by the Sunlight Foundation. You can download ZIP files containing a JSON file for every bill in each Congress since 1973. Data for the current Congress is refreshed nightly. There is no need to download it more frequently than this; the official sources are not updated in real time.
 
 [113th Congress](http://unitedstates.sunlightfoundation.com/congress/data/113.zip) - updated nightly
 
@@ -88,18 +103,3 @@ Current and archival bill data is available for public download, hosted by the S
   </td>
 </tr>
 </table>
-
-### Data from GovTrack.us
-
-Current and archival data is also available from GovTrack using the rsync protocol. See [the instructions](https://www.govtrack.us/developers/data). The data available includes bill metadata (including historical bill data), bill text (MODS, plain text, XML, and historical bill text), votes, committee meetings, and amendments.
-
-## Documentation
-
-Our scrapers output both JSON and XML. Currently only the JSON format is documented. See:
-
-* [Bills](wiki/bills)
-* [Bill Text](wiki/bill-text)
-* [Amendments](wiki/amendments)
-* [Votes](wiki/votes)
-* [Nominations](wiki/nominations)
-* [Committee Meetings](wiki/Committee Meetings)
