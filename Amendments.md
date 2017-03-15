@@ -1,16 +1,14 @@
 ## Running the Scraper
 
-Amendments are scraped as a part of the [bill scraper](bills). The bill scraper outputs amendment files for any bill it processes. (As of July 2016 there is no longer a separate amendments scraper. Amendments on nominations are treaties are no longer scraped as the only source of structured data on amendments is via bills.)
+Amendments are scraped as a part of the [bill scraper](bills). The bill scraper outputs amendment files for any bill it processes.
 
 ## Output Data Format
 
-Every amendment has a JSON file, data.json, with fields related to a amendments's ID, status, and history. There is also a corresponding XML file, data.xml, which is roughly compatible with GovTrack's legacy data format; however, the XML format is not documented, and is not particularly recommended.
+Every amendment has a JSON file, data.json, with fields related to a amendments's ID, status, and history. 
 
 The output files are in the following location:
 
-data/[congress]/amendments/[amendment_type]/[amendment_type][number]/data.{json.xml}
-
-See the [bills](bills) documentation for a definition of `congress`, and see below for the definitions of `amendment_type` and `number`.
+congress/[congress]/amendments/[amendment_type]/[amendment_type][number]/data.{json.xml}
 
 The data examples below use excerpts from H.Amdt. 183 in the 113th Congress where possible.
 
@@ -176,9 +174,4 @@ In the Senate, amendments also have a proposed date which is indicated with `pro
 Amendments have `actions` in the same format as [bills](bills).
 
 The `type` of an action can be either `vote` or `withdrawn`. When `type` is `vote`, the `result`, `how`, and `roll` (for roll call votes) properties will be set and have the same meaning as in [bills](bills).
-
-
-### Other numbering
-
-There are at least five ways that amendments are numbered. See the thread at https://github.com/unitedstates/congress/issues/68 for some discussion. In general, the other numbering systems are not reliable because they are ambiguous. You will find the `house_number` field set on amendments starting with the 101st Congress. This is the A001-style numbering that you'll see on THOMAS. It is assigned consecutively in real time as amendments are offered on the House floor and the number is relative to a particular bill. Although the number appears on THOMAS, it is not found in any other data source reliably. So don't use it.
 
