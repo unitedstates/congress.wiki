@@ -17,6 +17,10 @@ Our scrapers output both JSON and XML. Currently only the JSON format is documen
 
 Bulk downloads of the data are provided by some of the maintainers.
 
+### Data from ProPublica
+
+Archival bill data is [available for public download](https://www.propublica.org/datastore/dataset/congressional-data-bulk-legislation-bills), hosted by ProPublica. You can download ZIP files containing a JSON file for every bill in each Congress since 1973. Data for the current Congress is updated twice daily.
+
 ### Data from GovTrack.us
 
 Current and archival data is available from GovTrack using the rsync protocol. See [the instructions](https://www.govtrack.us/developers/data). The data available includes bill metadata (including historical bill data), bill text (MODS, plain text, XML, and historical bill text), votes, committee meetings, and amendments.
