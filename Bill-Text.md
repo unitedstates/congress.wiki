@@ -36,7 +36,6 @@ is for bill text information for the `ih` status of H.R. 1237 in the 113th Congr
     document.xml (XML version)
     mods.xml (MODS metadata file)
     data.json (metadata extracted from the MODS file in a more convenient JSON format)
-    catoxml.xml (Cato Institute Deepbills file)
 
 Here's `data.json`:
 
@@ -62,8 +61,6 @@ We have four scripts that produce these bill text files:
 * Bill text via GPO's "Federal Digital System" aka FDSys: `fdsys.py` for the GPO `BILLS` collection. This gathers GPO's actual bill text data, from the 103rd Congress (1993) to the present. It's smart about updating only changed files.
 
 * Bill text via the Statutes at Large: `statutes.py` for the GPO `STATUTE` collection. This extracts bill information from GPO's Statutes at Large collection, which covers enacted bills and agreed-to concurrent resolutions from 1951 to the present. Since there is better bill data starting in 1993, this scraper should only be used up to 1992. (The scraper also extracts bill metadata. As noted on the bill documentation page, better bill metadata comes from THOMAS stating in 1973.)
-
-* Cato Institute Deepbills Project XML: `deepbills.py` for the [Cato Institute Deepbills Project](http://www.cato.org/resources/data), which creates better XML for bills in the 113th Congress (2013).
 
 ### Bill text via FDSys
 
@@ -116,7 +113,3 @@ If --linkpdf is given, then *hard links* are created from where the PDF should b
     data/82/bills/hr/hr1/text-versions/enr/document.pdf
 
 You can also use `--volume=65`, `--volumes=65-86`, `--year=1951`, or `--years=1951-1972` to limit which files are created.
-
-### Cato Institute Deepbills Project XML
-
-`deepbills.py` TBD
