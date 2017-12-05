@@ -63,7 +63,7 @@ We have four scripts that produce these bill text files:
 
 * Bill text via the Statutes at Large: `statutes.py` for the GPO `STATUTE` collection. This extracts bill information from GPO's Statutes at Large collection, which covers enacted bills and agreed-to concurrent resolutions from 1951 to the present. Since there is better bill data starting in 1993, this scraper should only be used up to 1992. (The scraper also extracts bill metadata. As noted on the bill documentation page, better bill metadata comes from THOMAS stating in 1973.)
 
-* Cato Institute Deepbills Project XML: `deepbills.py` for the [Cato Institute Deepbills Project](http://www.cato.org/resources/data), which creates better XML for bills starting with the 113th Congress (2013).
+* Cato Institute Deepbills Project XML: `deepbills.py` for the [Cato Institute Deepbills Project](http://www.cato.org/resources/data), which creates better XML for bills in the 113th Congress (2013).
 
 ### Bill text via FDSys
 
