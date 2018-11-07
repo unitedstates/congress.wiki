@@ -64,11 +64,11 @@ We have four scripts that produce these bill text files:
 
 ### Bill text via FDSys
 
-The `fdsys.py` script fetches content from [FDSys](https://www.gpo.gov/fdsys/). FDSys contains documents of many types besides bill text, and it can be used to fetch any document collection on FDSys, including the bulk data collections.
+The `govinfo.py` (formerly `fdsys.py`) script fetches content from [FDSys](https://www.gpo.gov/fdsys/). FDSys contains documents of many types besides bill text, and it can be used to fetch any document collection on FDSys, including the bulk data collections.
 
 To download all bill text for the 112th Congress, run:
 
-	./run fdsys --collections=BILLS --congress=112 --store=pdf,mods,xml,text --bulkdata=False
+	./run govinfo --collections=BILLS --congress=112 --store=pdf,mods,xml,text --bulkdata=False
 
 Running the command again will smartly update changed files by scanning through FDSys's sitemaps for changed sitemaps and changed files.
 
