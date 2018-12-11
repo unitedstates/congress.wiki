@@ -6,9 +6,9 @@ Bill data is primarily collected by the `bills.py` task, which covers 2013 to th
 
 `bills.py` collects data from [the official congressional XML data on legislation](https://github.com/usgpo/bill-status), which covers the 113th Congress (2013) to the present.
 
-This process has two parts. First, the XML data must be fetched from [GPO FDSys](https://www.gpo.gov/fdsys/bulkdata/BILLSTATUS). This script pulls the bill status XML and on subsequent runs only pulls new and changed files:
+This process has two parts. First, the XML data must be fetched from [Govinfo](https://GovInfo.gov). This script pulls the bill status XML and on subsequent runs only pulls new and changed files:
 
-    ./run fdsys --collections=BILLSTATUS
+    ./run govinfo --bulkdata=BILLSTATUS
 
 Then run the bills task to process any new and changed files:
 
