@@ -94,4 +94,4 @@ Related bills indentified by the same ID format as in [Bills](bills). For Senate
   }
 ```
 
-For House meetings, we also pass through the meeting ID and meeting type code from the House. See http://cha.house.gov/sites/republicans.cha.house.gov/files/documents/committee_docs/CommitteeRepository-NamingConventions-v1-2-1.pdf.
+For House meetings, we also pass through the meeting ID and meeting type code from the House. See http://republicans-cha.house.gov/sites/republicans.cha.house.gov/files/documents/committee_docs/CommitteeRepository-NamingConventions-v1-2-1.pdf.
