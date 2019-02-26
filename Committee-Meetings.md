@@ -39,7 +39,7 @@ The fields are:
   }
 ```
 
-Each meeting is assigned a GUID. If you re-run the scraper (*without deleting the output JSON files*), the GUIDs will be preserved from run to run so that you can tell when meetings are added or revised. For Senate committee meetings, we preserve the GUID by a heuristic. The House provides stable IDs for meetings.
+Each meeting is assigned a GUID. If you re-run the scraper (*without deleting the output JSON files*), the GUIDs will be preserved from run to run so that you can tell when meetings are added or revised. For Senate committee meetings, we preserve the GUID by a heuristic. The House provides stable IDs for meetings. IDs start at 100,031 for meetings since the launch of [docs.house.gov](https://docs.house.gov).
 
 ```json
   {
