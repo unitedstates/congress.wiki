@@ -21,14 +21,6 @@ Bulk downloads of the data are provided by some of the maintainers.
 
 Current and archival bill data is [available for public download](https://www.propublica.org/datastore/dataset/congressional-data-bulk-legislation-bills), hosted by ProPublica. You can download ZIP files containing a JSON file for every bill in each Congress since 1973. Data for the current Congress is updated twice daily.
 
-### Data from GovTrack.us
-
-Current and archival data is available from GovTrack using the rsync protocol. See [the instructions](https://www.govtrack.us/developers/data). The data available includes bill metadata (including historical bill data), bill text (MODS, plain text, XML, and historical bill text), votes, committee meetings, and amendments.
-
-### Old data from the Sunlight Foundation
-
-Archival bill data is available for public download, hosted by the Sunlight Foundation. You can download ZIP files containing a JSON file for every bill in each Congress since 1973. Archived data for the current Congress does not appear to be currently available; it had been updated nightly as there is no need to download it more frequently than this (the official sources are not updated in real time).
-
 <table>
 <tr>
   <td>
