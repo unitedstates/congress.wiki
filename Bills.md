@@ -537,7 +537,7 @@ Type may also be `calendar`, but this is not ever useful. Don't use this. It is 
 We use fixed taxonomy to describe the current status of a bill. Bear in mind that the taxonomy is for status, which is a separate notion from the activity that got the bill into that status. Sometimes only one activity can lead to a status, but not always.
 
 * `INTRODUCED`. The bill or resolution was introduced but not yet referred to committee.
-`REFERRED`. The bill or resolution has been referred to committee in the originating chamber and needs committee action to continue.
+*`REFERRED`. The bill or resolution has been referred to committee in the originating chamber and needs committee action to continue.
 * `REPORTED`. The bill or resolution was reported by committee in the originating chamber and can now continue with floor debate in the originating chamber.
 
 * `PROV_KILL:SUSPENSIONFAILED`. The bill or resolution was brought up "under suspension of the rules" and failed that vote. It could be voted on again, so we call it provisionally killed. If the vote had passed, the status would have been a PASSED or PASS_OVER status.
