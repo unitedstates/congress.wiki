@@ -22,7 +22,7 @@ To process only a specific bill, pass in the ID for that bill. For example, S. 9
 
 ### Modern Historical Bills (1973-2012)
 
-Previously we were able to fetch bill information from 1973 (93rd Congress) through 2012 by screen scraping [THOMAS.gov](http://thomas.gov), the now-gone official source for legislative information run by the Library of Congress. THOMAS was shut down on July 5, 2016, and no screen scraper has been written for Congress.gov, so that information is no longer available in this project. The [GovTrack data](https://www.govtrack.us/developers) has this information as a final archive from THOMAS.
+Previously we were able to fetch bill information from 1973 (93rd Congress) through 2012 by screen scraping [THOMAS.gov](http://thomas.gov), the now-gone official source for legislative information run by the Library of Congress. THOMAS was shut down on July 5, 2016, and no screen scraper has been written for Congress.gov, so that information is no longer available in this project. The [ProPublica data store](https://www.propublica.org/datastore/dataset/congressional-data-bulk-legislation-bills) has this information as a final archive from THOMAS.
 
 ### Statutes via the Statutes at Large (1951-1972)
 
