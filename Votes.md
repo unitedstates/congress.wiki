@@ -8,11 +8,15 @@ Congress publishes roll call vote data in XML starting in 1990 (101st Congress, 
 
 The script will cache all downloaded pages, and it will not re-fetch them from the network unless a `--force` flag is passed. The `--fast` flag will have the scraper download only votes taken in the last three days, which is the time during which most vote changes and corrections are posted.
 
-You can supply a few kinds of flags, such as limit and congress as above. Votes are grouped by the Senate and House into two sessions per Congress, which (in modern times) roughly follow the calendar years. To get votes from 2012, run:
+You can download just the votes for a particular Congress or session or a list of sessions, e.g.:
 
+    ./run votes --congress=112
     ./run votes --congress=112 --session=2012
+    ./run votes --sessions=112.2012,113.2013,113.2014
 
-To get only a specific vote, pass in the ID for the vote. For the Senate vote 50 in the 2nd session of the 112th Congress:
+Votes are grouped by the Senate and House into two sessions per Congress which roughly follow the calendar years, but the second session in each Congress extends until the end of the Congress in the next calendar year.
+
+To download only a specific vote, give the congress project ID for the vote. For the Senate vote 50 in the 2nd session of the 112th Congress:
 
     ./run votes --vote_id=s50-112.2012
 
