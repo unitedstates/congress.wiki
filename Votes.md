@@ -29,7 +29,7 @@ The output files are in the following location:
 
     data/[congress]/votes/[session]/[chamber][number]/data.{json.xml}
 
-See the (bills documentation)[Bills] for the definition of `congress`.
+See the [bills documentation](Bills) for the definition of `congress`.
 
 The examples below use data excerpts where possible from [House Vote #202, 113th Congress, 1st Session](https://www.govtrack.us/congress/votes/113-2013/h202).
 
@@ -45,6 +45,21 @@ The examples below use data excerpts where possible from [House Vote #202, 113th
   "source_url": "http://clerk.house.gov/evs/2013/roll202.xml", 
   "updated_at": "2013-07-18T22:40:39-04:00", 
   "vote_id": "h202-113.2013",
+  "votes": {
+    "Nay": [
+      {
+        "display_name": "Bowman",
+        "id": "B001223",
+        "party": "D",
+        "state": "NY"
+      },
+      {
+        "display_name": "Bush",
+        "id": "B001224",
+        "party": "D",
+        "state": "MO"
+      },
+    ...
 }
 ```
 
@@ -55,6 +70,8 @@ The `date` gives the date or date and time at which the vote occurred.
 `source_url` is the URL from which the data was scraped and is also human-readable and suitable for linking an end user to a primary source.
 
 `updated_at` is the date and time that the JSON file was last saved. It reflects the time the scraper was run and is not metadata about the vote itself.
+
+The `votes` lists how each legislator voted. Tie-breaking votes by the vice president are also included.
 
 ### What the vote was about
 
